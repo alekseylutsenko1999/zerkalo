@@ -1,0 +1,17 @@
+# Зеркало — прямые зависимости (Python 3.12, Windows)
+PySide6-Essentials==6.12.1
+shiboken6==6.12.1
+soundcard==0.4.6
+webrtcvad-wheels==2.0.14.post1
+faster-whisper==1.2.1
+ctranslate2==4.9.4
+av==16.1.0
+rapidocr==3.10.1
+onnxruntime==1.32.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+pillow==13.0.0
+requests==2.34.2
+mss==10.2.0
+# быстрый апгрейд: .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# ВАЖНО: av 16.x; в av 19 изменился av.open(metadata_errors=...), и faster-whisper 1.2.1 падает на decode_audio.

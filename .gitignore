@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+tmp/
+.uv-cache/
+.hf-cache/
+data/settings.json
+data/error.log
+data/zerkalo.lock
+.venv/
+data/zerkalo.log*
+models/
+.ruff_cache/
+.pytest_cache/
+*.lnk

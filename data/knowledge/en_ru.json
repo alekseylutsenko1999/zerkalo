@@ -1,0 +1,2202 @@
+{
+  "version": 1,
+  "language": {
+    "code": "en",
+    "name": "English",
+    "name_ru": "Английский",
+    "direction": [
+      "en-ru",
+      "ru-en"
+    ],
+    "scope": "curated common phrases and IT vocabulary for live calls"
+  },
+  "updated": "2026-12-21",
+  "note": "Curated phrasebook; do not add private conversation text here.",
+  "phrases": [
+    {
+      "en": "Hello!",
+      "ru": "Здравствуйте!"
+    },
+    {
+      "en": "Hi!",
+      "ru": "Привет!"
+    },
+    {
+      "en": "Good morning!",
+      "ru": "Доброе утро!"
+    },
+    {
+      "en": "Good afternoon!",
+      "ru": "Добрый день!"
+    },
+    {
+      "en": "Good evening!",
+      "ru": "Добрый вечер!"
+    },
+    {
+      "en": "How are you?",
+      "ru": "Как дела?"
+    },
+    {
+      "en": "How are you doing?",
+      "ru": "Как вы?"
+    },
+    {
+      "en": "I'm fine, thank you.",
+      "ru": "У меня всё хорошо, спасибо."
+    },
+    {
+      "en": "Nice to meet you.",
+      "ru": "Приятно познакомиться."
+    },
+    {
+      "en": "Thank you.",
+      "ru": "Спасибо."
+    },
+    {
+      "en": "You're welcome.",
+      "ru": "Не за что."
+    },
+    {
+      "en": "Please.",
+      "ru": "Пожалуйста."
+    },
+    {
+      "en": "Sorry.",
+      "ru": "Извините."
+    },
+    {
+      "en": "Excuse me.",
+      "ru": "Простите."
+    },
+    {
+      "en": "Sorry, I didn't catch that.",
+      "ru": "Извините, я не расслышал."
+    },
+    {
+      "en": "Could you repeat that, please?",
+      "ru": "Не могли бы вы повторить?"
+    },
+    {
+      "en": "Could you say that again?",
+      "ru": "Можете повторить?"
+    },
+    {
+      "en": "Could you speak more slowly, please?",
+      "ru": "Говорите медленнее, пожалуйста."
+    },
+    {
+      "en": "Could you write that down?",
+      "ru": "Можете это записать?"
+    },
+    {
+      "en": "I don't understand.",
+      "ru": "Я не понимаю."
+    },
+    {
+      "en": "No problem.",
+      "ru": "Без проблем."
+    },
+    {
+      "en": "No worries.",
+      "ru": "Ничего страшного."
+    },
+    {
+      "en": "Thank you for your time.",
+      "ru": "Спасибо за ваше время."
+    },
+    {
+      "en": "You too!",
+      "ru": "Вам тоже!"
+    },
+    {
+      "en": "Have a nice day!",
+      "ru": "Хорошего дня!"
+    },
+    {
+      "en": "See you later.",
+      "ru": "До встречи."
+    },
+    {
+      "en": "Goodbye.",
+      "ru": "До свидания."
+    },
+    {
+      "en": "Can you hear me?",
+      "ru": "Вы меня слышите?"
+    },
+    {
+      "en": "Yes, I can hear you.",
+      "ru": "Да, я вас слышу."
+    },
+    {
+      "en": "You are on mute.",
+      "ru": "У вас выключен микрофон."
+    },
+    {
+      "en": "Your microphone is muted.",
+      "ru": "Ваш микрофон выключен."
+    },
+    {
+      "en": "Can you see my screen?",
+      "ru": "Вы видите мой экран?"
+    },
+    {
+      "en": "I'm sharing my screen.",
+      "ru": "Я показываю экран."
+    },
+    {
+      "en": "Let me share my screen.",
+      "ru": "Позвольте показать мой экран."
+    },
+    {
+      "en": "You are breaking up.",
+      "ru": "Вас плохо слышно."
+    },
+    {
+      "en": "The connection is unstable.",
+      "ru": "Соединение нестабильное."
+    },
+    {
+      "en": "Let's try again.",
+      "ru": "Давайте попробуем ещё раз."
+    },
+    {
+      "en": "Let's move on.",
+      "ru": "Перейдём к следующему."
+    },
+    {
+      "en": "Let's start.",
+      "ru": "Давайте начнём."
+    },
+    {
+      "en": "Any questions?",
+      "ru": "Есть вопросы?"
+    },
+    {
+      "en": "I have a question.",
+      "ru": "У меня есть вопрос."
+    },
+    {
+      "en": "Could you clarify?",
+      "ru": "Можете уточнить?"
+    },
+    {
+      "en": "Please give me a moment.",
+      "ru": "Дайте мне минуту."
+    },
+    {
+      "en": "One moment, please.",
+      "ru": "Одну минуту, пожалуйста."
+    },
+    {
+      "en": "That's a good question.",
+      "ru": "Хороший вопрос."
+    },
+    {
+      "en": "I agree.",
+      "ru": "Я согласен."
+    },
+    {
+      "en": "I'm not sure.",
+      "ru": "Я не уверен."
+    },
+    {
+      "en": "It depends.",
+      "ru": "Зависит от ситуации."
+    },
+    {
+      "en": "That sounds good.",
+      "ru": "Звучит хорошо."
+    },
+    {
+      "en": "Right.",
+      "ru": "Верно."
+    },
+    {
+      "en": "Great!",
+      "ru": "Отлично!"
+    },
+    {
+      "en": "I think so.",
+      "ru": "Думаю, да."
+    },
+    {
+      "en": "I don't think so.",
+      "ru": "Не думаю."
+    },
+    {
+      "en": "That works for me.",
+      "ru": "Мне подходит."
+    },
+    {
+      "en": "Could you send it in the chat?",
+      "ru": "Можете отправить это в чат?"
+    },
+    {
+      "en": "I'll send it in the chat.",
+      "ru": "Я отправлю это в чат."
+    },
+    {
+      "en": "Let me check.",
+      "ru": "Позвольте проверить."
+    },
+    {
+      "en": "I'll check and get back to you.",
+      "ru": "Я проверю и вернусь к вам."
+    },
+    {
+      "en": "We can discuss it later.",
+      "ru": "Мы можем обсудить это позже."
+    },
+    {
+      "en": "Thanks for the update.",
+      "ru": "Спасибо за информацию."
+    },
+    {
+      "en": "Let me think.",
+      "ru": "Дайте подумать."
+    },
+    {
+      "en": "Tell me about yourself.",
+      "ru": "Расскажите о себе."
+    },
+    {
+      "en": "Could you tell me about your experience?",
+      "ru": "Не могли бы вы рассказать о своём опыте?"
+    },
+    {
+      "en": "Tell us about a challenging project you led.",
+      "ru": "Расскажите о сложном проекте, которым вы руководили."
+    },
+    {
+      "en": "Could you tell me about a challenging project?",
+      "ru": "Расскажите о сложном проекте."
+    },
+    {
+      "en": "What are your strengths?",
+      "ru": "Каковы ваши сильные стороны?"
+    },
+    {
+      "en": "What are your strengths and weaknesses?",
+      "ru": "Каковы ваши сильные и слабые стороны?"
+    },
+    {
+      "en": "Do you have experience with distributed systems?",
+      "ru": "Есть ли у вас опыт работы с распределёнными системами?"
+    },
+    {
+      "en": "What is your role?",
+      "ru": "Какая у вас роль?"
+    },
+    {
+      "en": "What was your role?",
+      "ru": "Какова была ваша роль?"
+    },
+    {
+      "en": "What tools did you use?",
+      "ru": "Какие инструменты вы использовали?"
+    },
+    {
+      "en": "What technologies do you use?",
+      "ru": "Какие технологии вы используете?"
+    },
+    {
+      "en": "Why are you interested in this role?",
+      "ru": "Почему вас заинтересовала эта вакансия?"
+    },
+    {
+      "en": "What motivated you to apply for this role?",
+      "ru": "Что побудило вас откликнуться на эту вакансию?"
+    },
+    {
+      "en": "You can answer in Russian.",
+      "ru": "Вы можете отвечать по-русски."
+    },
+    {
+      "en": "What are you working on?",
+      "ru": "Над чем вы работаете?"
+    },
+    {
+      "en": "What did you learn from that project?",
+      "ru": "Чему вы научились на этом проекте?"
+    },
+    {
+      "en": "How did you handle that?",
+      "ru": "Как вы с этим справились?"
+    },
+    {
+      "en": "What would you do differently?",
+      "ru": "Что бы вы сделали иначе?"
+    },
+    {
+      "en": "My role was...",
+      "ru": "Моя роль заключалась в..."
+    },
+    {
+      "en": "My experience includes...",
+      "ru": "Мой опыт включает..."
+    },
+    {
+      "en": "I have five years of experience.",
+      "ru": "У меня пять лет опыта."
+    },
+    {
+      "en": "I'm a software engineer.",
+      "ru": "Я инженер-программист."
+    },
+    {
+      "en": "I work in IT.",
+      "ru": "Я работаю в IT."
+    },
+    {
+      "en": "I'm based in Minsk.",
+      "ru": "Я живу в Минске."
+    },
+    {
+      "en": "I'm looking for a new opportunity.",
+      "ru": "Я ищу новые возможности."
+    },
+    {
+      "en": "I'm open to relocating.",
+      "ru": "Я готов к переезду."
+    },
+    {
+      "en": "I'm available to start next week.",
+      "ru": "Я могу начать со следующей недели."
+    },
+    {
+      "en": "Thank you for the opportunity.",
+      "ru": "Спасибо за возможность."
+    },
+    {
+      "en": "Could you tell me more about the team?",
+      "ru": "Можете рассказать подробнее о команде?"
+    },
+    {
+      "en": "What does a typical day look like?",
+      "ru": "Как выглядит типичный день?"
+    },
+    {
+      "en": "What are the next steps?",
+      "ru": "Какие следующие шаги?"
+    },
+    {
+      "en": "I worked on a project that...",
+      "ru": "Я работал над проектом, который..."
+    },
+    {
+      "en": "software engineer",
+      "ru": "инженер-программист"
+    },
+    {
+      "en": "developer",
+      "ru": "разработчик"
+    },
+    {
+      "en": "backend developer",
+      "ru": "backend-разработчик"
+    },
+    {
+      "en": "frontend developer",
+      "ru": "frontend-разработчик"
+    },
+    {
+      "en": "full-stack developer",
+      "ru": "full-stack разработчик"
+    },
+    {
+      "en": "experience",
+      "ru": "опыт"
+    },
+    {
+      "en": "project",
+      "ru": "проект"
+    },
+    {
+      "en": "role",
+      "ru": "роль"
+    },
+    {
+      "en": "team",
+      "ru": "команда"
+    },
+    {
+      "en": "deadline",
+      "ru": "срок"
+    },
+    {
+      "en": "requirements",
+      "ru": "требования"
+    },
+    {
+      "en": "interview",
+      "ru": "интервью"
+    },
+    {
+      "en": "resume",
+      "ru": "резюме"
+    },
+    {
+      "en": "meeting",
+      "ru": "встреча"
+    },
+    {
+      "en": "call",
+      "ru": "звонок"
+    },
+    {
+      "en": "database",
+      "ru": "база данных"
+    },
+    {
+      "en": "server",
+      "ru": "сервер"
+    },
+    {
+      "en": "client",
+      "ru": "клиент"
+    },
+    {
+      "en": "service",
+      "ru": "сервис"
+    },
+    {
+      "en": "network",
+      "ru": "сеть"
+    },
+    {
+      "en": "cloud",
+      "ru": "облако"
+    },
+    {
+      "en": "security",
+      "ru": "безопасность"
+    },
+    {
+      "en": "testing",
+      "ru": "тестирование"
+    },
+    {
+      "en": "deployment",
+      "ru": "развёртывание"
+    },
+    {
+      "en": "repository",
+      "ru": "репозиторий"
+    },
+    {
+      "en": "documentation",
+      "ru": "документация"
+    },
+    {
+      "en": "task",
+      "ru": "задача"
+    },
+    {
+      "en": "sprint",
+      "ru": "спринт"
+    },
+    {
+      "en": "distributed systems",
+      "ru": "распределённые системы"
+    },
+    {
+      "en": "Software Engineer — Interview",
+      "ru": "Инженер-программист — Интервью"
+    },
+    {
+      "en": "Software Engineering",
+      "ru": "Программная инженерия"
+    },
+    {
+      "en": "deployment pipeline",
+      "ru": "конвейер развёртывания"
+    },
+    {
+      "en": "code review",
+      "ru": "код-ревью"
+    },
+    {
+      "en": "pull request",
+      "ru": "пул-реквест"
+    },
+    {
+      "en": "technical interview",
+      "ru": "техническое интервью"
+    },
+    {
+      "en": "one-on-one",
+      "ru": "встреча один на один"
+    },
+    {
+      "en": "onboarding",
+      "ru": "онбординг"
+    },
+    {
+      "en": "roadmap",
+      "ru": "дорожная карта"
+    },
+    {
+      "en": "stakeholder",
+      "ru": "заинтересованная сторона"
+    },
+    {
+      "en": "support",
+      "ru": "поддержка"
+    },
+    {
+      "en": "release",
+      "ru": "релиз"
+    },
+    {
+      "en": "bug",
+      "ru": "ошибка"
+    },
+    {
+      "en": "issue",
+      "ru": "проблема"
+    },
+    {
+      "en": "feature",
+      "ru": "функция"
+    },
+    {
+      "en": "update",
+      "ru": "обновление"
+    },
+    {
+      "en": "architecture",
+      "ru": "архитектура"
+    },
+    {
+      "en": "request",
+      "ru": "запрос"
+    },
+    {
+      "en": "response",
+      "ru": "ответ"
+    },
+    {
+      "en": "user",
+      "ru": "пользователь"
+    },
+    {
+      "en": "cache",
+      "ru": "кэш"
+    },
+    {
+      "en": "queue",
+      "ru": "очередь"
+    },
+    {
+      "en": "logs",
+      "ru": "логи"
+    },
+    {
+      "en": "monitoring",
+      "ru": "мониторинг"
+    },
+    {
+      "en": "performance",
+      "ru": "производительность"
+    },
+    {
+      "en": "latency",
+      "ru": "задержка"
+    },
+    {
+      "en": "reliability",
+      "ru": "надёжность"
+    },
+    {
+      "en": "scalability",
+      "ru": "масштабируемость"
+    },
+    {
+      "en": "Hi! Thanks for joining the call.",
+      "ru": "Привет! Спасибо, что присоединились к разговору."
+    },
+    {
+      "en": "I'd like to add a few points.",
+      "ru": "Я хотел бы добавить несколько пунктов."
+    },
+    {
+      "en": "Let's go over the agenda.",
+      "ru": "Давайте пройдёмся по повестке."
+    },
+    {
+      "en": "The agenda is attached.",
+      "ru": "Повестка приложена."
+    },
+    {
+      "en": "Let's take this offline.",
+      "ru": "Давайте обсудим это отдельно."
+    },
+    {
+      "en": "Can I jump in?",
+      "ru": "Можно я вмешаюсь?"
+    },
+    {
+      "en": "Could I add something?",
+      "ru": "Можно мне добавить?"
+    },
+    {
+      "en": "I see your point.",
+      "ru": "Я понимаю вашу мысль."
+    },
+    {
+      "en": "That makes sense.",
+      "ru": "Это логично."
+    },
+    {
+      "en": "Absolutely.",
+      "ru": "Абсолютно верно."
+    },
+    {
+      "en": "Exactly.",
+      "ru": "Именно так."
+    },
+    {
+      "en": "I'm afraid not.",
+      "ru": "Боюсь, что нет."
+    },
+    {
+      "en": "I'm afraid so.",
+      "ru": "Боюсь, что да."
+    },
+    {
+      "en": "I'll get back to you.",
+      "ru": "Я вернусь к вам с ответом."
+    },
+    {
+      "en": "Let me summarize.",
+      "ru": "Позвольте подытожить."
+    },
+    {
+      "en": "To sum up, ...",
+      "ru": "Подводя итог, ..."
+    },
+    {
+      "en": "Just to clarify, ...",
+      "ru": "Просто уточню, ..."
+    },
+    {
+      "en": "Is that correct?",
+      "ru": "Всё верно?"
+    },
+    {
+      "en": "Let me double-check.",
+      "ru": "Сейчас перепроверю."
+    },
+    {
+      "en": "Could you share your screen?",
+      "ru": "Можете показать свой экран?"
+    },
+    {
+      "en": "I'll share my screen.",
+      "ru": "Я покажу свой экран."
+    },
+    {
+      "en": "Can everyone see it?",
+      "ru": "Все это видят?"
+    },
+    {
+      "en": "Let's pause here.",
+      "ru": "Сделаем паузу."
+    },
+    {
+      "en": "Let's take a short break.",
+      "ru": "Сделаем короткий перерыв."
+    },
+    {
+      "en": "We have five minutes left.",
+      "ru": "У нас осталось пять минут."
+    },
+    {
+      "en": "We're running out of time.",
+      "ru": "У нас заканчивается время."
+    },
+    {
+      "en": "Let's move to the next item.",
+      "ru": "Перейдём к следующему пункту."
+    },
+    {
+      "en": "Does that work for everyone?",
+      "ru": "Всем это подходит?"
+    },
+    {
+      "en": "Please unmute yourself.",
+      "ru": "Пожалуйста, включите микрофон."
+    },
+    {
+      "en": "I'll put it in writing.",
+      "ru": "Я запишу это письменно."
+    },
+    {
+      "en": "I'll send a follow-up.",
+      "ru": "Я пришлю письмо с итогами."
+    },
+    {
+      "en": "Thank you, everyone.",
+      "ru": "Спасибо всем."
+    },
+    {
+      "en": "Thanks for your participation.",
+      "ru": "Спасибо за участие."
+    },
+    {
+      "en": "Well done.",
+      "ru": "Молодец."
+    },
+    {
+      "en": "Let's keep in touch.",
+      "ru": "Давайте останемся на связи."
+    },
+    {
+      "en": "I'll keep you posted.",
+      "ru": "Я буду держать вас в курсе."
+    },
+    {
+      "en": "Please send me the details.",
+      "ru": "Пришлите мне детали."
+    },
+    {
+      "en": "Could you send me the link?",
+      "ru": "Можете отправить мне ссылку?"
+    },
+    {
+      "en": "The meeting has been moved.",
+      "ru": "Встречу перенесли."
+    },
+    {
+      "en": "The meeting is rescheduled for tomorrow.",
+      "ru": "Встречу перенесли на завтра."
+    },
+    {
+      "en": "I'll be a few minutes late.",
+      "ru": "Я немного опоздаю."
+    },
+    {
+      "en": "Sorry for the delay.",
+      "ru": "Извините за задержку."
+    },
+    {
+      "en": "I have to leave early.",
+      "ru": "Мне нужно уйти пораньше."
+    },
+    {
+      "en": "It was nice talking to you.",
+      "ru": "Было приятно поговорить."
+    },
+    {
+      "en": "Have a great weekend!",
+      "ru": "Хороших выходных!"
+    },
+    {
+      "en": "Good point.",
+      "ru": "Хорошая мысль."
+    },
+    {
+      "en": "I completely agree.",
+      "ru": "Я полностью согласен."
+    },
+    {
+      "en": "I partially agree.",
+      "ru": "Я частично согласен."
+    },
+    {
+      "en": "I'm not so sure.",
+      "ru": "Не уверен."
+    },
+    {
+      "en": "Let me think about it.",
+      "ru": "Я подумаю об этом."
+    },
+    {
+      "en": "Could you elaborate on that?",
+      "ru": "Можете рассказать об этом подробнее?"
+    },
+    {
+      "en": "What do you mean?",
+      "ru": "Что вы имеете в виду?"
+    },
+    {
+      "en": "Could you give an example?",
+      "ru": "Можете привести пример?"
+    },
+    {
+      "en": "For example.",
+      "ru": "Например."
+    },
+    {
+      "en": "In my opinion.",
+      "ru": "По моему мнению."
+    },
+    {
+      "en": "From my experience.",
+      "ru": "Из моего опыта."
+    },
+    {
+      "en": "On the one hand.",
+      "ru": "С одной стороны."
+    },
+    {
+      "en": "On the other hand.",
+      "ru": "С другой стороны."
+    },
+    {
+      "en": "That's a valid point.",
+      "ru": "Это разумный аргумент."
+    },
+    {
+      "en": "I see.",
+      "ru": "Понятно."
+    },
+    {
+      "en": "Okay.",
+      "ru": "Хорошо."
+    },
+    {
+      "en": "Sure.",
+      "ru": "Конечно."
+    },
+    {
+      "en": "Certainly.",
+      "ru": "Разумеется."
+    },
+    {
+      "en": "Of course.",
+      "ru": "Конечно."
+    },
+    {
+      "en": "You're right.",
+      "ru": "Вы правы."
+    },
+    {
+      "en": "Let me confirm.",
+      "ru": "Сейчас уточню."
+    },
+    {
+      "en": "I'll confirm later.",
+      "ru": "Я уточню позже."
+    },
+    {
+      "en": "I'll check with the team.",
+      "ru": "Я уточню у команды."
+    },
+    {
+      "en": "It's up to you.",
+      "ru": "Решать вам."
+    },
+    {
+      "en": "I don't mind.",
+      "ru": "Я не против."
+    },
+    {
+      "en": "No objections.",
+      "ru": "Возражений нет."
+    },
+    {
+      "en": "Let's approve it.",
+      "ru": "Давайте утвердим."
+    },
+    {
+      "en": "I'll take care of it.",
+      "ru": "Я этим займусь."
+    },
+    {
+      "en": "I'm working on it.",
+      "ru": "Я над этим работаю."
+    },
+    {
+      "en": "It's in progress.",
+      "ru": "Работа в процессе."
+    },
+    {
+      "en": "It's done.",
+      "ru": "Готово."
+    },
+    {
+      "en": "I'll do it right away.",
+      "ru": "Я сделаю это сразу."
+    },
+    {
+      "en": "As soon as possible.",
+      "ru": "Как можно скорее."
+    },
+    {
+      "en": "Thanks in advance.",
+      "ru": "Заранее спасибо."
+    },
+    {
+      "en": "Could you remind me?",
+      "ru": "Можете напомнить?"
+    },
+    {
+      "en": "I'll send it now.",
+      "ru": "Сейчас отправлю."
+    },
+    {
+      "en": "Here is the link.",
+      "ru": "Вот ссылка."
+    },
+    {
+      "en": "Please find the file attached.",
+      "ru": "Файл во вложении."
+    },
+    {
+      "en": "Please take a look.",
+      "ru": "Пожалуйста, посмотрите."
+    },
+    {
+      "en": "Could you review this?",
+      "ru": "Можете это проверить?"
+    },
+    {
+      "en": "Approved.",
+      "ru": "Согласовано."
+    },
+    {
+      "en": "I have no further questions.",
+      "ru": "У меня больше нет вопросов."
+    },
+    {
+      "en": "Great job.",
+      "ru": "Отличная работа."
+    },
+    {
+      "en": "Have a good one!",
+      "ru": "Хорошего дня!"
+    },
+    {
+      "en": "Sorry to interrupt.",
+      "ru": "Извините, что перебиваю."
+    },
+    {
+      "en": "Could you say that in the chat?",
+      "ru": "Можете написать это в чат?"
+    },
+    {
+      "en": "What is your biggest achievement?",
+      "ru": "Какое ваше самое большое достижение?"
+    },
+    {
+      "en": "What is your biggest failure?",
+      "ru": "Какая ваша самая большая ошибка?"
+    },
+    {
+      "en": "Why should we hire you?",
+      "ru": "Почему мы должны нанять именно вас?"
+    },
+    {
+      "en": "Where do you see yourself in five years?",
+      "ru": "Каким вы видите себя через пять лет?"
+    },
+    {
+      "en": "What are you passionate about?",
+      "ru": "Что вас вдохновляет?"
+    },
+    {
+      "en": "How do you handle pressure?",
+      "ru": "Как вы справляетесь со стрессом?"
+    },
+    {
+      "en": "How do you prioritize tasks?",
+      "ru": "Как вы расставляете приоритеты?"
+    },
+    {
+      "en": "How do you learn new technologies?",
+      "ru": "Как вы изучаете новые технологии?"
+    },
+    {
+      "en": "How do you work in a team?",
+      "ru": "Как вы работаете в команде?"
+    },
+    {
+      "en": "What makes a good team?",
+      "ru": "Что делает команду хорошей?"
+    },
+    {
+      "en": "Could you walk me through your CV?",
+      "ru": "Не могли бы вы пройтись по своему резюме?"
+    },
+    {
+      "en": "Could you walk me through your solution?",
+      "ru": "Не могли бы вы объяснить своё решение?"
+    },
+    {
+      "en": "What would you do in this situation?",
+      "ru": "Что бы вы сделали в такой ситуации?"
+    },
+    {
+      "en": "How would you improve this code?",
+      "ru": "Как бы вы улучшили этот код?"
+    },
+    {
+      "en": "How would you debug this issue?",
+      "ru": "Как бы вы отладили эту проблему?"
+    },
+    {
+      "en": "What is the difference between...",
+      "ru": "В чём разница между..."
+    },
+    {
+      "en": "Can you explain what this code does?",
+      "ru": "Можете объяснить, что делает этот код?"
+    },
+    {
+      "en": "How do you test your code?",
+      "ru": "Как вы тестируете код?"
+    },
+    {
+      "en": "How do you handle technical debt?",
+      "ru": "Как вы работаете с техническим долгом?"
+    },
+    {
+      "en": "Describe a time when you disagreed with a teammate.",
+      "ru": "Опишите ситуацию, когда вы не согласились с коллегой."
+    },
+    {
+      "en": "Tell me about a time you made a mistake.",
+      "ru": "Расскажите о случае, когда вы ошиблись."
+    },
+    {
+      "en": "Tell me about a time you solved a difficult problem.",
+      "ru": "Расскажите о случае, когда вы решили сложную задачу."
+    },
+    {
+      "en": "Give me an example.",
+      "ru": "Приведите пример."
+    },
+    {
+      "en": "That's a great answer.",
+      "ru": "Отличный ответ."
+    },
+    {
+      "en": "Thank you for your answer.",
+      "ru": "Спасибо за ответ."
+    },
+    {
+      "en": "We'll contact you later.",
+      "ru": "Мы свяжемся с вами позже."
+    },
+    {
+      "en": "We'll let you know our decision.",
+      "ru": "Мы сообщим вам о решении."
+    },
+    {
+      "en": "Do you have any questions for us?",
+      "ru": "У вас есть вопросы к нам?"
+    },
+    {
+      "en": "What is your expected salary?",
+      "ru": "Какая у вас ожидаемая зарплата?"
+    },
+    {
+      "en": "What are your salary expectations?",
+      "ru": "Какие у вас ожидания по зарплате?"
+    },
+    {
+      "en": "When can you start?",
+      "ru": "Когда вы можете начать?"
+    },
+    {
+      "en": "Are you available for a short interview?",
+      "ru": "Вы готовы к короткому собеседованию?"
+    },
+    {
+      "en": "Could we schedule an interview?",
+      "ru": "Можем назначить собеседование?"
+    },
+    {
+      "en": "Does tomorrow at ten work for you?",
+      "ru": "Вам удобно завтра в десять?"
+    },
+    {
+      "en": "Let me know if that works.",
+      "ru": "Дайте знать, если вам это подходит."
+    },
+    {
+      "en": "I'm looking forward to hearing from you.",
+      "ru": "Жду вашего ответа."
+    },
+    {
+      "en": "Thank you for considering my application.",
+      "ru": "Спасибо за рассмотрение моей заявки."
+    },
+    {
+      "en": "I'm happy to answer any questions.",
+      "ru": "Готов ответить на любые вопросы."
+    },
+    {
+      "en": "That's all from my side.",
+      "ru": "С моей стороны это всё."
+    },
+    {
+      "en": "I don't have any questions.",
+      "ru": "У меня нет вопросов."
+    },
+    {
+      "en": "I'm not available at that time.",
+      "ru": "Мне неудобно в это время."
+    },
+    {
+      "en": "Could we do it next week?",
+      "ru": "Можем сделать это на следующей неделе?"
+    },
+    {
+      "en": "I'll send you my calendar link.",
+      "ru": "Пришлю ссылку на мой календарь."
+    },
+    {
+      "en": "What do you do?",
+      "ru": "Чем вы занимаетесь?"
+    },
+    {
+      "en": "Where are you from?",
+      "ru": "Откуда вы?"
+    },
+    {
+      "en": "What is your name?",
+      "ru": "Как вас зовут?"
+    },
+    {
+      "en": "How old are you?",
+      "ru": "Сколько вам лет?"
+    },
+    {
+      "en": "May I ask...?",
+      "ru": "Можно спросить...?"
+    },
+    {
+      "en": "Could you introduce yourself?",
+      "ru": "Представьтесь, пожалуйста."
+    },
+    {
+      "en": "Application",
+      "ru": "Приложение"
+    },
+    {
+      "en": "System",
+      "ru": "Система"
+    },
+    {
+      "en": "Platform",
+      "ru": "Платформа"
+    },
+    {
+      "en": "Framework",
+      "ru": "Фреймворк"
+    },
+    {
+      "en": "Library",
+      "ru": "Библиотека"
+    },
+    {
+      "en": "Tool",
+      "ru": "Инструмент"
+    },
+    {
+      "en": "Software",
+      "ru": "Программное обеспечение"
+    },
+    {
+      "en": "Hardware",
+      "ru": "Оборудование"
+    },
+    {
+      "en": "Operating system",
+      "ru": "Операционная система"
+    },
+    {
+      "en": "Programming language",
+      "ru": "Язык программирования"
+    },
+    {
+      "en": "Code",
+      "ru": "Код"
+    },
+    {
+      "en": "Source code",
+      "ru": "Исходный код"
+    },
+    {
+      "en": "Function",
+      "ru": "Функция"
+    },
+    {
+      "en": "Method",
+      "ru": "Метод"
+    },
+    {
+      "en": "Class",
+      "ru": "Класс"
+    },
+    {
+      "en": "Object",
+      "ru": "Объект"
+    },
+    {
+      "en": "Variable",
+      "ru": "Переменная"
+    },
+    {
+      "en": "Constant",
+      "ru": "Константа"
+    },
+    {
+      "en": "Configuration",
+      "ru": "Конфигурация"
+    },
+    {
+      "en": "Environment",
+      "ru": "Окружение"
+    },
+    {
+      "en": "Dependency",
+      "ru": "Зависимость"
+    },
+    {
+      "en": "Module",
+      "ru": "Модуль"
+    },
+    {
+      "en": "Package",
+      "ru": "Пакет"
+    },
+    {
+      "en": "Component",
+      "ru": "Компонент"
+    },
+    {
+      "en": "Endpoint",
+      "ru": "Эндпоинт"
+    },
+    {
+      "en": "Interface",
+      "ru": "Интерфейс"
+    },
+    {
+      "en": "Token",
+      "ru": "Токен"
+    },
+    {
+      "en": "Password",
+      "ru": "Пароль"
+    },
+    {
+      "en": "Authentication",
+      "ru": "Аутентификация"
+    },
+    {
+      "en": "Authorization",
+      "ru": "Авторизация"
+    },
+    {
+      "en": "Access",
+      "ru": "Доступ"
+    },
+    {
+      "en": "Permission",
+      "ru": "Разрешение"
+    },
+    {
+      "en": "Error",
+      "ru": "Ошибка"
+    },
+    {
+      "en": "Exception",
+      "ru": "Исключение"
+    },
+    {
+      "en": "Warning",
+      "ru": "Предупреждение"
+    },
+    {
+      "en": "Message",
+      "ru": "Сообщение"
+    },
+    {
+      "en": "File",
+      "ru": "Файл"
+    },
+    {
+      "en": "Folder",
+      "ru": "Папка"
+    },
+    {
+      "en": "Path",
+      "ru": "Путь"
+    },
+    {
+      "en": "Directory",
+      "ru": "Каталог"
+    },
+    {
+      "en": "Version",
+      "ru": "Версия"
+    },
+    {
+      "en": "Branch",
+      "ru": "Ветка"
+    },
+    {
+      "en": "Commit",
+      "ru": "Коммит"
+    },
+    {
+      "en": "Merge",
+      "ru": "Слияние"
+    },
+    {
+      "en": "Conflict",
+      "ru": "Конфликт"
+    },
+    {
+      "en": "Comment",
+      "ru": "Комментарий"
+    },
+    {
+      "en": "Production",
+      "ru": "Продакшн"
+    },
+    {
+      "en": "Development",
+      "ru": "Разработка"
+    },
+    {
+      "en": "Backup",
+      "ru": "Резервная копия"
+    },
+    {
+      "en": "Restore",
+      "ru": "Восстановление"
+    },
+    {
+      "en": "Container",
+      "ru": "Контейнер"
+    },
+    {
+      "en": "Cluster",
+      "ru": "Кластер"
+    },
+    {
+      "en": "Node",
+      "ru": "Узел"
+    },
+    {
+      "en": "Load balancer",
+      "ru": "Балансировщик нагрузки"
+    },
+    {
+      "en": "Proxy",
+      "ru": "Прокси"
+    },
+    {
+      "en": "Firewall",
+      "ru": "Брандмауэр"
+    },
+    {
+      "en": "Encryption",
+      "ru": "Шифрование"
+    },
+    {
+      "en": "Vulnerability",
+      "ru": "Уязвимость"
+    },
+    {
+      "en": "Incident",
+      "ru": "Инцидент"
+    },
+    {
+      "en": "Outage",
+      "ru": "Сбой"
+    },
+    {
+      "en": "Metric",
+      "ru": "Метрика"
+    },
+    {
+      "en": "Alert",
+      "ru": "Оповещение"
+    },
+    {
+      "en": "Dashboard",
+      "ru": "Дашборд"
+    },
+    {
+      "en": "Report",
+      "ru": "Отчёт"
+    },
+    {
+      "en": "Analytics",
+      "ru": "Аналитика"
+    },
+    {
+      "en": "Data",
+      "ru": "Данные"
+    },
+    {
+      "en": "Dataset",
+      "ru": "Набор данных"
+    },
+    {
+      "en": "Migration",
+      "ru": "Миграция"
+    },
+    {
+      "en": "Schema",
+      "ru": "Схема"
+    },
+    {
+      "en": "Index",
+      "ru": "Индекс"
+    },
+    {
+      "en": "Query",
+      "ru": "Запрос"
+    },
+    {
+      "en": "Table",
+      "ru": "Таблица"
+    },
+    {
+      "en": "Row",
+      "ru": "Строка"
+    },
+    {
+      "en": "Column",
+      "ru": "Столбец"
+    },
+    {
+      "en": "Transaction",
+      "ru": "Транзакция"
+    },
+    {
+      "en": "Concurrency",
+      "ru": "Параллелизм"
+    },
+    {
+      "en": "Threading",
+      "ru": "Многопоточность"
+    },
+    {
+      "en": "Asynchronous",
+      "ru": "Асинхронный"
+    },
+    {
+      "en": "Algorithm",
+      "ru": "Алгоритм"
+    },
+    {
+      "en": "Data structure",
+      "ru": "Структура данных"
+    },
+    {
+      "en": "Linked list",
+      "ru": "Связный список"
+    },
+    {
+      "en": "Array",
+      "ru": "Массив"
+    },
+    {
+      "en": "Hash map",
+      "ru": "Хеш-таблица"
+    },
+    {
+      "en": "Stack",
+      "ru": "Стек"
+    },
+    {
+      "en": "Tree",
+      "ru": "Дерево"
+    },
+    {
+      "en": "Graph",
+      "ru": "Граф"
+    },
+    {
+      "en": "Recursion",
+      "ru": "Рекурсия"
+    },
+    {
+      "en": "Complexity",
+      "ru": "Сложность"
+    },
+    {
+      "en": "Optimization",
+      "ru": "Оптимизация"
+    },
+    {
+      "en": "Refactoring",
+      "ru": "Рефакторинг"
+    },
+    {
+      "en": "Pattern",
+      "ru": "Паттерн"
+    },
+    {
+      "en": "Microservices",
+      "ru": "Микросервисы"
+    },
+    {
+      "en": "Monolith",
+      "ru": "Монолит"
+    },
+    {
+      "en": "Event-driven",
+      "ru": "Событийно-ориентированный"
+    },
+    {
+      "en": "Availability",
+      "ru": "Доступность"
+    },
+    {
+      "en": "Maintainability",
+      "ru": "Поддерживаемость"
+    },
+    {
+      "en": "Throughput",
+      "ru": "Пропускная способность"
+    },
+    {
+      "en": "Bandwidth",
+      "ru": "Полоса пропускания"
+    },
+    {
+      "en": "Uptime",
+      "ru": "Время безотказной работы"
+    },
+    {
+      "en": "Downtime",
+      "ru": "Простой"
+    },
+    {
+      "en": "Rate limit",
+      "ru": "Ограничение частоты запросов"
+    },
+    {
+      "en": "Status code",
+      "ru": "Код состояния"
+    },
+    {
+      "en": "Timeout",
+      "ru": "Тайм-аут"
+    },
+    {
+      "en": "Retry",
+      "ru": "Повтор"
+    },
+    {
+      "en": "Logging",
+      "ru": "Логирование"
+    },
+    {
+      "en": "Error handling",
+      "ru": "Обработка ошибок"
+    },
+    {
+      "en": "Unit test",
+      "ru": "Модульный тест"
+    },
+    {
+      "en": "Integration test",
+      "ru": "Интеграционный тест"
+    },
+    {
+      "en": "End-to-end test",
+      "ru": "Сквозной тест"
+    },
+    {
+      "en": "Test coverage",
+      "ru": "Покрытие тестами"
+    },
+    {
+      "en": "Regression",
+      "ru": "Регрессия"
+    },
+    {
+      "en": "Bug fix",
+      "ru": "Исправление ошибки"
+    },
+    {
+      "en": "Merge conflict",
+      "ru": "Конфликт слияния"
+    },
+    {
+      "en": "Version control",
+      "ru": "Контроль версий"
+    },
+    {
+      "en": "Continuous integration",
+      "ru": "Непрерывная интеграция"
+    },
+    {
+      "en": "Continuous delivery",
+      "ru": "Непрерывная поставка"
+    },
+    {
+      "en": "Containerization",
+      "ru": "Контейнеризация"
+    },
+    {
+      "en": "Orchestration",
+      "ru": "Оркестрация"
+    },
+    {
+      "en": "Cloud computing",
+      "ru": "Облачные вычисления"
+    },
+    {
+      "en": "Virtual machine",
+      "ru": "Виртуальная машина"
+    },
+    {
+      "en": "Backlog",
+      "ru": "Бэклог"
+    },
+    {
+      "en": "Standup",
+      "ru": "Стендап"
+    },
+    {
+      "en": "Retrospective",
+      "ru": "Ретроспектива"
+    },
+    {
+      "en": "Estimation",
+      "ru": "Оценка"
+    },
+    {
+      "en": "User story",
+      "ru": "Пользовательская история"
+    },
+    {
+      "en": "Acceptance criteria",
+      "ru": "Критерии приёмки"
+    },
+    {
+      "en": "Mentorship",
+      "ru": "Наставничество"
+    },
+    {
+      "en": "Feedback",
+      "ru": "Обратная связь"
+    },
+    {
+      "en": "Codebase",
+      "ru": "Кодовая база"
+    },
+    {
+      "en": "Legacy code",
+      "ru": "Унаследованный код"
+    },
+    {
+      "en": "Technical debt",
+      "ru": "Технический долг"
+    },
+    {
+      "en": "Best practice",
+      "ru": "Лучшая практика"
+    },
+    {
+      "en": "Trade-off",
+      "ru": "Компромисс"
+    },
+    {
+      "en": "Edge case",
+      "ru": "Граничный случай"
+    },
+    {
+      "en": "Use case",
+      "ru": "Сценарий использования"
+    },
+    {
+      "en": "Root cause",
+      "ru": "Первопричина"
+    },
+    {
+      "en": "Workaround",
+      "ru": "Обходной путь"
+    },
+    {
+      "en": "Improve",
+      "ru": "Улучшить"
+    },
+    {
+      "en": "Change",
+      "ru": "Изменить"
+    },
+    {
+      "en": "Create",
+      "ru": "Создать"
+    },
+    {
+      "en": "Delete",
+      "ru": "Удалить"
+    },
+    {
+      "en": "Edit",
+      "ru": "Редактировать"
+    },
+    {
+      "en": "Save",
+      "ru": "Сохранить"
+    },
+    {
+      "en": "Open",
+      "ru": "Открыть"
+    },
+    {
+      "en": "Close",
+      "ru": "Закрыть"
+    },
+    {
+      "en": "Start",
+      "ru": "Начать"
+    },
+    {
+      "en": "Stop",
+      "ru": "Остановить"
+    },
+    {
+      "en": "Continue",
+      "ru": "Продолжить"
+    },
+    {
+      "en": "Finish",
+      "ru": "Завершить"
+    },
+    {
+      "en": "Send",
+      "ru": "Отправить"
+    },
+    {
+      "en": "Receive",
+      "ru": "Получить"
+    },
+    {
+      "en": "Find",
+      "ru": "Найти"
+    },
+    {
+      "en": "Search",
+      "ru": "Искать"
+    },
+    {
+      "en": "Check",
+      "ru": "Проверить"
+    },
+    {
+      "en": "Download",
+      "ru": "Скачать"
+    },
+    {
+      "en": "Upload",
+      "ru": "Загрузить"
+    },
+    {
+      "en": "Share",
+      "ru": "Поделиться"
+    },
+    {
+      "en": "Install",
+      "ru": "Установить"
+    },
+    {
+      "en": "Configure",
+      "ru": "Настроить"
+    },
+    {
+      "en": "Test",
+      "ru": "Протестировать"
+    },
+    {
+      "en": "Deploy",
+      "ru": "Развернуть"
+    },
+    {
+      "en": "Fix",
+      "ru": "Исправить"
+    },
+    {
+      "en": "Debug",
+      "ru": "Отладить"
+    },
+    {
+      "en": "Explain",
+      "ru": "Объяснить"
+    },
+    {
+      "en": "Answer",
+      "ru": "Ответить"
+    },
+    {
+      "en": "Ask",
+      "ru": "Спросить"
+    },
+    {
+      "en": "Help",
+      "ru": "Помочь"
+    },
+    {
+      "en": "Wait",
+      "ru": "Подождать"
+    },
+    {
+      "en": "Confirm",
+      "ru": "Подтвердить"
+    },
+    {
+      "en": "Approve",
+      "ru": "Утвердить"
+    },
+    {
+      "en": "Reject",
+      "ru": "Отклонить"
+    },
+    {
+      "en": "Choose",
+      "ru": "Выбрать"
+    },
+    {
+      "en": "Compare",
+      "ru": "Сравнить"
+    },
+    {
+      "en": "Learn",
+      "ru": "Изучать"
+    },
+    {
+      "en": "Understand",
+      "ru": "Понимать"
+    },
+    {
+      "en": "Know",
+      "ru": "Знать"
+    },
+    {
+      "en": "Think",
+      "ru": "Думать"
+    },
+    {
+      "en": "Work",
+      "ru": "Работать"
+    },
+    {
+      "en": "Try",
+      "ru": "Попробовать"
+    },
+    {
+      "en": "Use",
+      "ru": "Использовать"
+    },
+    {
+      "en": "Enable",
+      "ru": "Включить"
+    },
+    {
+      "en": "Disable",
+      "ru": "Отключить"
+    },
+    {
+      "en": "Allow",
+      "ru": "Разрешить"
+    },
+    {
+      "en": "Require",
+      "ru": "Требовать"
+    },
+    {
+      "en": "Available",
+      "ru": "Доступный"
+    },
+    {
+      "en": "Ready",
+      "ru": "Готовый"
+    },
+    {
+      "en": "Pending",
+      "ru": "В ожидании"
+    },
+    {
+      "en": "Completed",
+      "ru": "Завершённый"
+    },
+    {
+      "en": "Failed",
+      "ru": "Не выполнен"
+    },
+    {
+      "en": "Important",
+      "ru": "Важный"
+    },
+    {
+      "en": "Possible",
+      "ru": "Возможный"
+    },
+    {
+      "en": "Required",
+      "ru": "Обязательный"
+    },
+    {
+      "en": "Optional",
+      "ru": "Необязательный"
+    },
+    {
+      "en": "Successful",
+      "ru": "Успешный"
+    },
+    {
+      "en": "Current",
+      "ru": "Текущий"
+    },
+    {
+      "en": "Previous",
+      "ru": "Предыдущий"
+    },
+    {
+      "en": "Next",
+      "ru": "Следующий"
+    },
+    {
+      "en": "Latest",
+      "ru": "Последний"
+    },
+    {
+      "en": "Temporary",
+      "ru": "Временный"
+    },
+    {
+      "en": "Permanent",
+      "ru": "Постоянный"
+    },
+    {
+      "en": "Main",
+      "ru": "Основной"
+    },
+    {
+      "en": "Additional",
+      "ru": "Дополнительный"
+    },
+    {
+      "en": "No, thank you.",
+      "ru": "Нет, спасибо."
+    },
+    {
+      "en": "Yes, please.",
+      "ru": "Да, пожалуйста."
+    },
+    {
+      "en": "Here you go.",
+      "ru": "Вот, пожалуйста."
+    },
+    {
+      "en": "That's fine.",
+      "ru": "Всё в порядке."
+    },
+    {
+      "en": "Don't worry.",
+      "ru": "Не волнуйтесь."
+    },
+    {
+      "en": "Take your time.",
+      "ru": "Не торопитесь."
+    },
+    {
+      "en": "Just a second.",
+      "ru": "Секундочку."
+    },
+    {
+      "en": "Wait a moment.",
+      "ru": "Подождите минутку."
+    },
+    {
+      "en": "I'll be right back.",
+      "ru": "Я сейчас вернусь."
+    },
+    {
+      "en": "That's all.",
+      "ru": "Это всё."
+    },
+    {
+      "en": "Anything else?",
+      "ru": "Что-нибудь ещё?"
+    },
+    {
+      "en": "What time is it?",
+      "ru": "Который час?"
+    },
+    {
+      "en": "What's the date today?",
+      "ru": "Какое сегодня число?"
+    },
+    {
+      "en": "How much does it cost?",
+      "ru": "Сколько это стоит?"
+    },
+    {
+      "en": "Where is it?",
+      "ru": "Где это?"
+    },
+    {
+      "en": "I'm looking for...",
+      "ru": "Я ищу..."
+    },
+    {
+      "en": "Can you help me?",
+      "ru": "Вы можете мне помочь?"
+    },
+    {
+      "en": "I need help.",
+      "ru": "Мне нужна помощь."
+    },
+    {
+      "en": "I have a problem.",
+      "ru": "У меня проблема."
+    },
+    {
+      "en": "I'm lost.",
+      "ru": "Я заблудился."
+    },
+    {
+      "en": "Could you show me?",
+      "ru": "Можете показать?"
+    },
+    {
+      "en": "Is it far?",
+      "ru": "Это далеко?"
+    },
+    {
+      "en": "It's close.",
+      "ru": "Это близко."
+    },
+    {
+      "en": "Call me later.",
+      "ru": "Перезвоните мне позже."
+    },
+    {
+      "en": "I'll call you back.",
+      "ru": "Я вам перезвоню."
+    },
+    {
+      "en": "Send me a message.",
+      "ru": "Напишите мне."
+    },
+    {
+      "en": "I got it.",
+      "ru": "Понял."
+    },
+    {
+      "en": "Let me know.",
+      "ru": "Дайте знать."
+    },
+    {
+      "en": "I'll let you know.",
+      "ru": "Я дам знать."
+    },
+    {
+      "en": "I'd love to.",
+      "ru": "С удовольствием."
+    },
+    {
+      "en": "That would be great.",
+      "ru": "Это было бы здорово."
+    },
+    {
+      "en": "Count me in.",
+      "ru": "Я в деле."
+    },
+    {
+      "en": "Not now.",
+      "ru": "Не сейчас."
+    },
+    {
+      "en": "Maybe later.",
+      "ru": "Может быть, позже."
+    },
+    {
+      "en": "I'll think about it.",
+      "ru": "Я подумаю."
+    },
+    {
+      "en": "Let's do it.",
+      "ru": "Сделаем это."
+    },
+    {
+      "en": "Good luck!",
+      "ru": "Удачи!"
+    },
+    {
+      "en": "All the best!",
+      "ru": "Всего наилучшего!"
+    },
+    {
+      "en": "Take care!",
+      "ru": "Берегите себя!"
+    },
+    {
+      "en": "Congratulations!",
+      "ru": "Поздравляю!"
+    },
+    {
+      "en": "No worries at all.",
+      "ru": "Да ничего страшного."
+    },
+    {
+      "en": "It doesn't matter.",
+      "ru": "Это не важно."
+    },
+    {
+      "en": "Never mind.",
+      "ru": "Не обращайте внимания."
+    },
+    {
+      "en": "I'm sorry.",
+      "ru": "Мне жаль."
+    },
+    {
+      "en": "Thanks a lot!",
+      "ru": "Большое спасибо!"
+    },
+    {
+      "en": "I really appreciate it.",
+      "ru": "Я очень благодарен."
+    },
+    {
+      "en": "It's my pleasure.",
+      "ru": "С удовольствием."
+    },
+    {
+      "en": "Just in case.",
+      "ru": "На всякий случай."
+    },
+    {
+      "en": "As you wish.",
+      "ru": "Как пожелаете."
+    },
+    {
+      "en": "By the way.",
+      "ru": "Кстати."
+    },
+    {
+      "en": "Actually.",
+      "ru": "На самом деле."
+    },
+    {
+      "en": "Probably.",
+      "ru": "Наверное."
+    },
+    {
+      "en": "Definitely.",
+      "ru": "Определённо."
+    },
+    {
+      "en": "I can't wait.",
+      "ru": "Не могу дождаться."
+    }
+  ],
+  "count": 546
+}

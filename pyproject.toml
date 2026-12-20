@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zerkalo"
+version = "1.8.0"
+description = "Zerkalo — local-first desktop translator for calls, screen text and messages"
+authors = [{name = "Aleksei Lutsenko", email = "alekseylutsenko1999@gmail.com"}]
+license = {text = "PolyForm-Noncommercial-1.0.0"}
+readme = "README.md"
+requires-python = ">=3.12"
+dynamic = ["dependencies"]
+
+[project.optional-dependencies]
+dev = ["ruff==0.17.8"]
+
+[tool.setuptools.dynamic]
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools]
+packages = ["app", "app.ui"]
+py-modules = ["main"]
+
+[tool.ruff]
+target-version = "py312"
+line-length = 120
+extend-exclude = [".venv", "models", "data", "docs", "tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E4", "E9", "F", "I", "UP", "B", "C4"]
+# The codebase intentionally uses concise one-line UI builders (E7) and
+# Cyrillic user-facing strings (RUF001-RUF003); bootstrap scripts add sys.path
+# before importing local modules (E402).
+ignore = ["E402", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/test_offline.py" = ["S101"]

@@ -1,0 +1,618 @@
+{
+  "version": 1,
+  "language": {
+    "code": "de",
+    "name": "Deutsch",
+    "name_ru": "Немецкий",
+    "direction": [
+      "de-ru",
+      "ru-de"
+    ],
+    "scope": "curated common phrases and IT vocabulary for live calls"
+  },
+  "updated": "2026-12-21",
+  "note": "Curated phrasebook; do not add private conversation text here.",
+  "phrases": [
+    {
+      "de": "Hallo!",
+      "ru": "Привет!"
+    },
+    {
+      "de": "Guten Tag!",
+      "ru": "Добрый день!"
+    },
+    {
+      "de": "Guten Morgen!",
+      "ru": "Доброе утро!"
+    },
+    {
+      "de": "Guten Abend!",
+      "ru": "Добрый вечер!"
+    },
+    {
+      "de": "Wie geht es Ihnen?",
+      "ru": "Как вы?"
+    },
+    {
+      "de": "Wie geht's?",
+      "ru": "Как дела?"
+    },
+    {
+      "de": "Mir geht es gut, danke.",
+      "ru": "У меня всё хорошо, спасибо."
+    },
+    {
+      "de": "Freut mich, Sie kennenzulernen.",
+      "ru": "Приятно познакомиться."
+    },
+    {
+      "de": "Danke!",
+      "ru": "Спасибо!"
+    },
+    {
+      "de": "Vielen Dank!",
+      "ru": "Большое спасибо!"
+    },
+    {
+      "de": "Gern geschehen.",
+      "ru": "Не за что."
+    },
+    {
+      "de": "Bitte schön.",
+      "ru": "Пожалуйста."
+    },
+    {
+      "de": "Entschuldigung.",
+      "ru": "Извините."
+    },
+    {
+      "de": "Es tut mir leid.",
+      "ru": "Мне жаль."
+    },
+    {
+      "de": "Wie bitte?",
+      "ru": "Простите?"
+    },
+    {
+      "de": "Könnten Sie das bitte wiederholen?",
+      "ru": "Не могли бы вы повторить?"
+    },
+    {
+      "de": "Könnten Sie bitte langsamer sprechen?",
+      "ru": "Говорите медленнее, пожалуйста."
+    },
+    {
+      "de": "Ich verstehe nicht.",
+      "ru": "Я не понимаю."
+    },
+    {
+      "de": "Kein Problem.",
+      "ru": "Без проблем."
+    },
+    {
+      "de": "Alles gut.",
+      "ru": "Всё хорошо."
+    },
+    {
+      "de": "Bis später.",
+      "ru": "До встречи."
+    },
+    {
+      "de": "Auf Wiedersehen.",
+      "ru": "До свидания."
+    },
+    {
+      "de": "Schönen Tag noch!",
+      "ru": "Хорошего дня!"
+    },
+    {
+      "de": "Sie auch!",
+      "ru": "Вам тоже!"
+    },
+    {
+      "de": "Das klingt gut.",
+      "ru": "Звучит хорошо."
+    },
+    {
+      "de": "Wie heißen Sie?",
+      "ru": "Как вас зовут?"
+    },
+    {
+      "de": "Ich heiße...",
+      "ru": "Меня зовут..."
+    },
+    {
+      "de": "Woher kommen Sie?",
+      "ru": "Откуда вы?"
+    },
+    {
+      "de": "Ich komme aus Belarus.",
+      "ru": "Я из Беларуси."
+    },
+    {
+      "de": "Ich spreche ein wenig Deutsch.",
+      "ru": "Я немного говорю по-немецки."
+    },
+    {
+      "de": "Sprechen Sie Englisch?",
+      "ru": "Вы говорите по-английски?"
+    },
+    {
+      "de": "Können Sie mir helfen?",
+      "ru": "Вы можете мне помочь?"
+    },
+    {
+      "de": "Können Sie mich hören?",
+      "ru": "Вы меня слышите?"
+    },
+    {
+      "de": "Ja, ich kann Sie hören.",
+      "ru": "Да, я вас слышу."
+    },
+    {
+      "de": "Sie sind stummgeschaltet.",
+      "ru": "У вас выключен микрофон."
+    },
+    {
+      "de": "Ihr Mikrofon ist stummgeschaltet.",
+      "ru": "Ваш микрофон выключен."
+    },
+    {
+      "de": "Können Sie meinen Bildschirm sehen?",
+      "ru": "Вы видите мой экран?"
+    },
+    {
+      "de": "Ich teile meinen Bildschirm.",
+      "ru": "Я показываю экран."
+    },
+    {
+      "de": "Lassen Sie mich meinen Bildschirm teilen.",
+      "ru": "Позвольте показать мой экран."
+    },
+    {
+      "de": "Sie sind schwer zu verstehen.",
+      "ru": "Вас плохо слышно."
+    },
+    {
+      "de": "Die Verbindung ist instabil.",
+      "ru": "Соединение нестабильное."
+    },
+    {
+      "de": "Versuchen wir es noch einmal.",
+      "ru": "Давайте попробуем ещё раз."
+    },
+    {
+      "de": "Kommen wir zum nächsten Punkt.",
+      "ru": "Перейдём к следующему."
+    },
+    {
+      "de": "Fangen wir an.",
+      "ru": "Давайте начнём."
+    },
+    {
+      "de": "Gibt es Fragen?",
+      "ru": "Есть вопросы?"
+    },
+    {
+      "de": "Ich habe eine Frage.",
+      "ru": "У меня есть вопрос."
+    },
+    {
+      "de": "Können Sie das erläutern?",
+      "ru": "Можете уточнить?"
+    },
+    {
+      "de": "Geben Sie mir bitte einen Moment.",
+      "ru": "Дайте мне минуту."
+    },
+    {
+      "de": "Einen Moment bitte.",
+      "ru": "Одну минуту, пожалуйста."
+    },
+    {
+      "de": "Das ist eine gute Frage.",
+      "ru": "Хороший вопрос."
+    },
+    {
+      "de": "Ich stimme zu.",
+      "ru": "Я согласен."
+    },
+    {
+      "de": "Ich bin nicht sicher.",
+      "ru": "Я не уверен."
+    },
+    {
+      "de": "Das kommt darauf an.",
+      "ru": "Зависит от ситуации."
+    },
+    {
+      "de": "Richtig.",
+      "ru": "Верно."
+    },
+    {
+      "de": "Super!",
+      "ru": "Отлично!"
+    },
+    {
+      "de": "Ich denke schon.",
+      "ru": "Думаю, да."
+    },
+    {
+      "de": "Ich denke nicht.",
+      "ru": "Не думаю."
+    },
+    {
+      "de": "Das passt mir.",
+      "ru": "Мне подходит."
+    },
+    {
+      "de": "Können Sie das in den Chat schreiben?",
+      "ru": "Можете отправить это в чат?"
+    },
+    {
+      "de": "Ich schreibe es in den Chat.",
+      "ru": "Я отправлю это в чат."
+    },
+    {
+      "de": "Lassen Sie mich nachsehen.",
+      "ru": "Позвольте проверить."
+    },
+    {
+      "de": "Ich prüfe das und melde mich bei Ihnen.",
+      "ru": "Я проверю и вернусь к вам."
+    },
+    {
+      "de": "Wir können später darüber sprechen.",
+      "ru": "Мы можем обсудить это позже."
+    },
+    {
+      "de": "Danke für die Info.",
+      "ru": "Спасибо за информацию."
+    },
+    {
+      "de": "Keine Sorge.",
+      "ru": "Не волнуйтесь."
+    },
+    {
+      "de": "Erzählen Sie mir von sich.",
+      "ru": "Расскажите о себе."
+    },
+    {
+      "de": "Könnten Sie mir von Ihrer Erfahrung erzählen?",
+      "ru": "Не могли бы вы рассказать о своём опыте?"
+    },
+    {
+      "de": "Erzählen Sie uns von einem anspruchsvollen Projekt, das Sie geleitet haben.",
+      "ru": "Расскажите о сложном проекте, которым вы руководили."
+    },
+    {
+      "de": "Was sind Ihre Stärken?",
+      "ru": "Каковы ваши сильные стороны?"
+    },
+    {
+      "de": "Was sind Ihre Stärken und Schwächen?",
+      "ru": "Каковы ваши сильные и слабые стороны?"
+    },
+    {
+      "de": "Haben Sie Erfahrung mit verteilten Systemen?",
+      "ru": "Есть ли у вас опыт работы с распределёнными системами?"
+    },
+    {
+      "de": "Was ist Ihre Rolle?",
+      "ru": "Какая у вас роль?"
+    },
+    {
+      "de": "Was war Ihre Rolle?",
+      "ru": "Какова была ваша роль?"
+    },
+    {
+      "de": "Welche Werkzeuge haben Sie verwendet?",
+      "ru": "Какие инструменты вы использовали?"
+    },
+    {
+      "de": "Welche Technologien verwenden Sie?",
+      "ru": "Какие технологии вы используете?"
+    },
+    {
+      "de": "Warum interessieren Sie sich für diese Stelle?",
+      "ru": "Почему вас заинтересовала эта вакансия?"
+    },
+    {
+      "de": "Was hat Sie dazu motiviert, sich auf diese Stelle zu bewerben?",
+      "ru": "Что побудило вас откликнуться на эту вакансию?"
+    },
+    {
+      "de": "Sie können auf Russisch antworten.",
+      "ru": "Вы можете отвечать по-русски."
+    },
+    {
+      "de": "Woran arbeiten Sie gerade?",
+      "ru": "Над чем вы работаете?"
+    },
+    {
+      "de": "Was haben Sie aus diesem Projekt gelernt?",
+      "ru": "Чему вы научились на этом проекте?"
+    },
+    {
+      "de": "Wie sind Sie damit umgegangen?",
+      "ru": "Как вы с этим справились?"
+    },
+    {
+      "de": "Was würden Sie anders machen?",
+      "ru": "Что бы вы сделали иначе?"
+    },
+    {
+      "de": "Meine Rolle war...",
+      "ru": "Моя роль заключалась в..."
+    },
+    {
+      "de": "Meine Erfahrung umfasst...",
+      "ru": "Мой опыт включает..."
+    },
+    {
+      "de": "Ich habe fünf Jahre Erfahrung.",
+      "ru": "У меня пять лет опыта."
+    },
+    {
+      "de": "Ich bin Softwareentwickler.",
+      "ru": "Я инженер-программист."
+    },
+    {
+      "de": "Ich arbeite in der IT.",
+      "ru": "Я работаю в IT."
+    },
+    {
+      "de": "Ich wohne in Minsk.",
+      "ru": "Я живу в Минске."
+    },
+    {
+      "de": "Ich suche eine neue Herausforderung.",
+      "ru": "Я ищу новые возможности."
+    },
+    {
+      "de": "Ich bin bereit umzuziehen.",
+      "ru": "Я готов к переезду."
+    },
+    {
+      "de": "Ich kann nächste Woche anfangen.",
+      "ru": "Я могу начать со следующей недели."
+    },
+    {
+      "de": "Danke für die Gelegenheit.",
+      "ru": "Спасибо за возможность."
+    },
+    {
+      "de": "Könnten Sie mir mehr über das Team erzählen?",
+      "ru": "Можете рассказать подробнее о команде?"
+    },
+    {
+      "de": "Wie sieht ein typischer Arbeitstag aus?",
+      "ru": "Как выглядит типичный день?"
+    },
+    {
+      "de": "Wie sind die nächsten Schritte?",
+      "ru": "Какие следующие шаги?"
+    },
+    {
+      "de": "Ich habe an einem Projekt gearbeitet, das...",
+      "ru": "Я работал над проектом, который..."
+    },
+    {
+      "de": "Softwareentwickler",
+      "ru": "инженер-программист"
+    },
+    {
+      "de": "Entwickler",
+      "ru": "разработчик"
+    },
+    {
+      "de": "Backend-Entwickler",
+      "ru": "backend-разработчик"
+    },
+    {
+      "de": "Frontend-Entwickler",
+      "ru": "frontend-разработчик"
+    },
+    {
+      "de": "Full-Stack-Entwickler",
+      "ru": "full-stack разработчик"
+    },
+    {
+      "de": "Erfahrung",
+      "ru": "опыт"
+    },
+    {
+      "de": "Projekt",
+      "ru": "проект"
+    },
+    {
+      "de": "Rolle",
+      "ru": "роль"
+    },
+    {
+      "de": "Team",
+      "ru": "команда"
+    },
+    {
+      "de": "Frist",
+      "ru": "срок"
+    },
+    {
+      "de": "Anforderungen",
+      "ru": "требования"
+    },
+    {
+      "de": "Vorstellungsgespräch",
+      "ru": "собеседование"
+    },
+    {
+      "de": "Lebenslauf",
+      "ru": "резюме"
+    },
+    {
+      "de": "Besprechung",
+      "ru": "встреча"
+    },
+    {
+      "de": "Anruf",
+      "ru": "звонок"
+    },
+    {
+      "de": "Datenbank",
+      "ru": "база данных"
+    },
+    {
+      "de": "Server",
+      "ru": "сервер"
+    },
+    {
+      "de": "Client",
+      "ru": "клиент"
+    },
+    {
+      "de": "Dienst",
+      "ru": "сервис"
+    },
+    {
+      "de": "Netzwerk",
+      "ru": "сеть"
+    },
+    {
+      "de": "Cloud",
+      "ru": "облако"
+    },
+    {
+      "de": "Sicherheit",
+      "ru": "безопасность"
+    },
+    {
+      "de": "Tests",
+      "ru": "тесты"
+    },
+    {
+      "de": "Bereitstellung",
+      "ru": "развёртывание"
+    },
+    {
+      "de": "Repository",
+      "ru": "репозиторий"
+    },
+    {
+      "de": "Dokumentation",
+      "ru": "документация"
+    },
+    {
+      "de": "Aufgabe",
+      "ru": "задача"
+    },
+    {
+      "de": "Sprint",
+      "ru": "спринт"
+    },
+    {
+      "de": "verteilte Systeme",
+      "ru": "распределённые системы"
+    },
+    {
+      "de": "Software-Engineering",
+      "ru": "программная инженерия"
+    },
+    {
+      "de": "Code-Review",
+      "ru": "код-ревью"
+    },
+    {
+      "de": "Pull Request",
+      "ru": "пул-реквест"
+    },
+    {
+      "de": "technisches Interview",
+      "ru": "техническое интервью"
+    },
+    {
+      "de": "Onboarding",
+      "ru": "онбординг"
+    },
+    {
+      "de": "Roadmap",
+      "ru": "дорожная карта"
+    },
+    {
+      "de": "Stakeholder",
+      "ru": "заинтересованная сторона"
+    },
+    {
+      "de": "Support",
+      "ru": "поддержка"
+    },
+    {
+      "de": "Release",
+      "ru": "релиз"
+    },
+    {
+      "de": "Fehler",
+      "ru": "ошибка"
+    },
+    {
+      "de": "Problem",
+      "ru": "проблема"
+    },
+    {
+      "de": "Funktion",
+      "ru": "функция"
+    },
+    {
+      "de": "Update",
+      "ru": "обновление"
+    },
+    {
+      "de": "Architektur",
+      "ru": "архитектура"
+    },
+    {
+      "de": "Anfrage",
+      "ru": "запрос"
+    },
+    {
+      "de": "Antwort",
+      "ru": "ответ"
+    },
+    {
+      "de": "Benutzer",
+      "ru": "пользователь"
+    },
+    {
+      "de": "Cache",
+      "ru": "кэш"
+    },
+    {
+      "de": "Warteschlange",
+      "ru": "очередь"
+    },
+    {
+      "de": "Protokolle",
+      "ru": "логи"
+    },
+    {
+      "de": "Überwachung",
+      "ru": "мониторинг"
+    },
+    {
+      "de": "Leistung",
+      "ru": "производительность"
+    },
+    {
+      "de": "Latenz",
+      "ru": "задержка"
+    },
+    {
+      "de": "Zuverlässigkeit",
+      "ru": "надёжность"
+    },
+    {
+      "de": "Skalierbarkeit",
+      "ru": "масштабируемость"
+    }
+  ],
+  "count": 150
+}

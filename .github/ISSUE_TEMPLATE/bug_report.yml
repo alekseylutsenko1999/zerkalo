@@ -1,0 +1,26 @@
+name: Ошибка
+description: Сообщить о проблеме в ZERKALO
+title: "[Ошибка] "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: Что произошло?
+      description: Ожидаемое и фактическое поведение. Без приватных данных.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как повторить?
+      description: Шаги, режим (Созвон / Экран / Текст), входной язык.
+  - type: input
+    id: version
+    attributes:
+      label: Версия ZERKALO и Windows
+  - type: textarea
+    id: logs
+    attributes:
+      label: Обезличенные логи и ошибки
+      description: Не вставляй ключи, пароли, приватные разговоры и аудио.

@@ -1,0 +1,19 @@
+name: Идея улучшения
+description: Предложить функцию или изменение
+title: "[Идея] "
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решит?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы и контекст
