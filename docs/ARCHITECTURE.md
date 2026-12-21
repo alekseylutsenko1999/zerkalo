@@ -32,9 +32,9 @@ Qt UI (главный поток)
 |---|---|
 | `app/call_engine.py` | двусторонний конвейер речи, эпохи поколений (`_gen`), latest-only планировщик частичных субтитров |
 | `app/audio.py` | `AudioCapture` (loopback/микрофон), 16 kHz mono, poll device list |
-| `app/vad.py` | WebRTC VAD + энергетический порог; частичные события и финал по тишине |
-| `app/speech.py` | WhisperEngine: main-модель для финала и tiny-модель для быстрых частичных; два независимых lock; фильтр галлюцинаций |
-| `app/translator.py` | Перевод: локальные EN/DE ↔ RU базы → Google (LRU-кэш, batching, retry) → Microsoft fallback, cooldown 30 с после 429 |
+| `app/vad.py` | WebRTC VAD + энергетический порог; partial, финал по тишине, сброс короткого шума <120 мс |
+| `app/speech.py` | WhisperEngine: main-модель для финала и tiny-модель для partial; domain prompt + hotwords; peak-нормализация; фильтр галлюцинаций |
+| `app/translator.py` | Перевод: локальные EN/DE ↔ RU базы → Google (LRU-кэш, batching, retry) → Microsoft fallback, прогрессивный cooldown 30→600 с после 429 |
 | `app/knowledge.py` + `data/knowledge/{en,de}_ru.json` | 546 English ↔ RU и 150 Deutsch ↔ RU; комбинированный нормализованный lookup до сети |
 | `app/screen_engine.py` | захват → OCR → переводы; дедупликация текста с сохранением всех вхождений |
 | `app/ui/screen_overlay.py` | полноэкранный click-through слой; layout и `hit_test()` |
@@ -57,10 +57,10 @@ Qt UI (главный поток)
 
 ### Правила конкурентности
 
-1. У `WhisperEngine` два независимых lock: main (`_infer_lock`) и tiny-детектор (`_fast_infer_lock`). Финальные фразы идут main-моделью, частичные — tiny-моделью; они могут выполняться одновременно. Когда выбран `tiny`, оба этапа используют одну модель и `_infer_lock`.
+1. У `WhisperEngine` два независимых lock: main (`_infer_lock`) и tiny-детектор (`_fast_infer_lock`). Финальные фразы идут main-моделью, частичные — tiny-моделью. Partial не стартует, пока занят main lock или другой tiny-декод — финал всегда важнее. Когда выбран `tiny`, оба этапа используют одну модель и `_infer_lock`.
 2. `Translator` использует thread-local `requests.Session`; LRU-кэш и статистика защищены `RLock`.
 3. `CallEngine._gen` — эпоха сессии. Поздние callbacks от старого поколения проверяют `_valid(gen)` и игнорируются после `stop()/start()`.
-4. Воркер направления держит `_pending` по одному событию на `uid` под `Condition`: новый partial заменяет старый, финалы выбираются раньше partial, самые новые partial — раньше устаревших. `_finalized` не даёт опоздавшему partial перезаписать финал. Если за время распознавания partial пришёл более новый снапшот, устаревший результат не публикуется.
+4. Воркер направления держит `_pending` по одному событию на `uid` под `Condition`: новый partial заменяет старый, финалы выбираются раньше partial, самые новые partial — раньше устаревших. `_finalized` не даёт опоздавшему partial перезаписать финал. Если во время ASR partial уже готовится финал, перевод partial пропускается (`should_abort`); уже готовый partial публикуется, даже если в очереди есть следующий снапшот.
 5. `CallPage._on_subtitle` обновляет виджеты только в Qt-потоке: сигналы из движка подключены как `QueuedConnection`.
 6. `settings.save()` пишет во временный файл и заменяет атомарно, значения проходят типизацию/диапазоны в `sanitize_settings()`.
 
@@ -82,13 +82,13 @@ Qt UI (главный поток)
 
 ## Live latency (важно для созвона)
 
-- При HTTP 429 от Google `Translator` открывает 30-секундный cooldown (без повторов 429 на каждый partial) и переключается на Microsoft Translator Edge endpoint; при `auto` язык определяется им же. Для входящих CallEngine передаёт язык, распознанный Whisper. `translate_batch` (экран) тоже умеет fallback. Это убирает `chars=0` и очередь из retry-пауз.
+- При HTTP 429 от Google `Translator` включает прогрессивный cooldown: 30 → 60 → 120 → 240 → 480 → 600 с (без повторов 429 на каждый partial) и переключается на Microsoft Translator Edge endpoint; при `auto` язык определяется им же. Для входящих CallEngine передаёт язык, распознанный Whisper. `translate_batch` (экран) тоже умеет fallback. Это убирает `chars=0` и очередь из retry-пауз.
 
-- VAD: первый partial через 1.0 с речи, далее каждые 2.2 с; финал — после 34 кадров тишины (~1.02 с), решение принимается по границам фраз.
+- VAD: первый partial через 0.8 с речи, далее каждые 2.0 с; финал — после 34 кадров тишины (~1.02 с). Если короткий шум <120 мс не набрал `min_voiced`, коллектор сбрасывается на `silence_limit`, а не висит до `max_s`.
 - Partial caption всегда идёт через tiny-модель (она уже загружена как языковой детектор) — быстрее и сразу заменяется финалом на выбранной модели.
-- Финальный проход не блокируется частичным: два отдельных lock и две `WhisperModel`-инстанса могут работать одновременно.
-- Один pending-элемент на uid; финалы в приоритете. Outdated partials выбрасываются до декодирования (после `_next_event`) или не публикуются, если за время декодирования появился более новый снапшот (`_has_newer`).
-- В `data/zerkalo.log` пишется `call.final_latency kind=... latency_ms=...` (без текста) — это время от события VAD до готового финального субтитра.
+- Перед Whisper сегмент вычитает DC и нормализуется по пику (0.9) — тихий микрофон/loopback распознаётся так же, как громкий. `WhisperEngine.prompt_for()` даёт EN/RU domain prompt; hotwords пополнены EN/RU IT-лексикой (включая русскую для исходящего потока).
+- Финал важнее partial: он не ждёт fast lock; partial не запускается, пока main lock занят. Один pending-элемент на uid. Готовый partial публикуется, даже если пришёл более новый снапшот; после финала `_finalized` блокирует опоздавшие partial.
+- В `data/zerkalo.log` пишется `call.final_latency kind=... latency_ms=... queue_ms=... asr_ms=... translate_ms=... audio_s=... chars=...` (без текста) — стадии от события VAD до субтитра.
 
 ## Экран: hover-only перевод
 
@@ -125,7 +125,7 @@ Qt UI (главный поток)
 
 ## Тестовая стратегия
 
-1. **Offline unit tests** (`tests/test_offline.py`, 21 тест, без сети/моделей): валидация настроек, дедупликация экранного OCR со всеми вхождениями, приоритет hit-test, контракт `process_transcript`, запрет повторного перевода русского loopback, state machine `loading → active → stopped`, формат журнала.
+1. **Offline unit tests** (`tests/test_offline.py`, 26 тестов, без сети/моделей): валидация настроек, дедупликация экранного OCR со всеми вхождениями, приоритет hit-test, контракт `process_transcript`, запрет повторного перевода русского loopback, state machine `loading → active → stopped`, формат журнала.
 2. **Headless UI tests** (`tests/test_screen_page_ui.py`, 3 теста; `tests/test_call_page_ui.py`, 1 тест): старт экранного перевода включает auto и минимизирует окно, overlay ставится на результат, устаревший результат после стопа игнорируется; ошибка экрана исчезает после успеха/стопа; загрузка созвона отменяется повторным нажатием. `tests/test_hotkeys.py` — реальная Win32-регистрация и доставка WM_HOTKEY.
 3. **Smoke** (`tests/smoke_core.py`): реальный Google Translate, RapidOCR на фикстуре, VAD, Whisper EN/RU, фильтр галлюцинаций и регрессия дублей.
 4. **Ручной end-to-end** на Windows: TTS в Speakers → loopback → русские субтитры; TTS в микрофон → английские; `ScreenTextOverlay` — 45/45 контрольных точек, пустой экран → нет плашек; click-through; WDA.

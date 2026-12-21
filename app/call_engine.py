@@ -5,6 +5,7 @@ import logging
 import re
 import threading
 import time
+from collections.abc import Callable
 from dataclasses import dataclass
 
 import numpy as np
@@ -172,7 +173,9 @@ class CallEngine:
     # ---------------------------------------------------------- test-friendly API
     def process_transcript(self, gen: int, kind: str, uid: int, ev: SpeechEvent,
                            incoming_language: str = 'auto', target_lang: str = 'en',
-                           language_hint: str | None = None, fast: bool = False) -> CallSubtitle | None:
+                           language_hint: str | None = None, fast: bool = False,
+                           timings: dict[str, float] | None = None,
+                           should_abort: Callable[[], bool] | None = None) -> CallSubtitle | None:
         """Transcribe, translate and emit one segment. Returns the subtitle for tests."""
         incoming = kind == 'incoming'
         lang_hint = None
@@ -183,9 +186,14 @@ class CallEngine:
                 lang_hint = whisper_code(incoming_language)
         else:
             lang_hint = 'ru'
+        asr_started = time.perf_counter()
+        hotwords = WhisperEngine.HOTWORDS if incoming else WhisperEngine.HOTWORDS_RU
         tr = self.whisper.transcribe(ev.audio, language=lang_hint,
-                                     hotwords=WhisperEngine.HOTWORDS if incoming else None,
+                                     hotwords=hotwords,
+                                     initial_prompt=WhisperEngine.prompt_for(lang_hint),
                                      fast=fast and not ev.final)
+        if timings is not None:
+            timings['asr_ms'] = round((time.perf_counter() - asr_started) * 1000, 1)
         text = (tr.text or '').strip()
         if not text:
             return None
@@ -193,9 +201,18 @@ class CallEngine:
             return None
         if incoming and looks_russian(text):
             return None
+        # The ASR pass is already paid for, but if the final snapshot is waiting
+        # now, skip the network translation of this obsolete partial.
+        if should_abort is not None and should_abort():
+            if timings is not None:
+                timings['aborted'] = 1.0
+            return None
         target = 'ru' if incoming else target_lang
         source = (normalize_code(tr.language) or 'auto') if incoming else 'ru'
+        translate_started = time.perf_counter()
         item = self.translator.translate(text, target, source)
+        if timings is not None:
+            timings['translate_ms'] = round((time.perf_counter() - translate_started) * 1000, 1)
         if not item.ok:
             if ev.final:
                 sub = CallSubtitle(kind, uid, text, '', item.detected or tr.language,
@@ -210,7 +227,6 @@ class CallEngine:
                            item.detected or tr.language, target, ev.final, True, '',
                            time.time(), len(ev.audio) / 16000)
         return sub
-
 
 class _DirectionWorker:
     def __init__(self, engine: CallEngine, gen: int, kind: str, device_name: str,
@@ -276,9 +292,10 @@ class _DirectionWorker:
                 self._pending_cv.wait(0.25)
             return None
 
-    def _has_newer(self, uid: int) -> bool:
+    def _has_pending_final(self, uid: int) -> bool:
         with self._pending_cv:
-            return uid in self._pending
+            item = self._pending.get(uid)
+            return bool(item is not None and item.final)
 
     def _process_loop(self) -> None:
         while not self._stop.is_set():
@@ -288,8 +305,10 @@ class _DirectionWorker:
             if not ev.final and ev.uid in self._finalized:
                 continue  # a late snapshot of a phrase that was already finalized
             if (self.kind == 'incoming' and self.incoming_language == 'auto'
-                    and self._lang_hint and time.time() - self._lang_hint_at > 25.0):
+                    and self._lang_hint and time.monotonic() - self._lang_hint_at > 120.0):
                 self._lang_hint = None
+            dequeued_at = time.monotonic()
+            timings: dict[str, float] = {}
             try:
                 sub = self.engine.process_transcript(
                     self.gen, self.kind, ev.uid, ev,
@@ -297,19 +316,22 @@ class _DirectionWorker:
                     target_lang=self.target_lang,
                     language_hint=self._lang_hint,
                     fast=not ev.final,
+                    timings=timings,
+                    should_abort=(None if ev.final else
+                                  lambda uid=ev.uid: self._has_pending_final(uid)),
                 )
                 if sub is None:
                     continue
-                # A newer snapshot (or the final) arrived while this partial was
-                # being recognized. Do not flash stale text over it; process the
-                # fresh item next instead of emitting this expired result.
-                if not ev.final and self._has_newer(ev.uid):
-                    continue
+                # Do not discard a partial merely because a newer snapshot is
+                # queued: the worker is single-threaded, so nothing newer has
+                # been shown yet. Showing the just-computed text is faster than
+                # a blank screen waiting for the next decode. Finals still win
+                # in the queue and _finalized blocks any late partial.
                 if self.kind == 'incoming' and self.incoming_language == 'auto' and sub.source_lang:
                     # Reuse language detection from any caption: otherwise a long first phrase
                     # repeats tiny language-ID for every partial.
                     self._lang_hint = whisper_code(sub.source_lang) or sub.source_lang
-                    self._lang_hint_at = time.time()
+                    self._lang_hint_at = time.monotonic()
                 # Avoid sending identical partial updates over and over.
                 prev = self._last.get(ev.uid)
                 if prev and prev == (sub.text, sub.translated, sub.final):
@@ -323,11 +345,22 @@ class _DirectionWorker:
                 self._last[ev.uid] = (sub.text, sub.translated, sub.final)
                 if sub.final:
                     self._finalized.add(ev.uid)
-                latency = time.monotonic() - ev.created_at
+                now = time.monotonic()
+                latency = now - ev.created_at
+                queue_ms = max(0.0, dequeued_at - ev.created_at) * 1000
                 if sub.final:
-                    log.info('call.final_latency kind=%s latency_ms=%d chars=%d', self.kind, round(latency * 1000), len(sub.translated))
+                    log.info(
+                        'call.final_latency kind=%s latency_ms=%d queue_ms=%d asr_ms=%d '
+                        'translate_ms=%d audio_s=%.1f chars=%d',
+                        self.kind, round(latency * 1000), round(queue_ms),
+                        round(timings.get('asr_ms', 0)), round(timings.get('translate_ms', 0)),
+                        len(ev.audio) / 16000, len(sub.translated),
+                    )
                 else:
-                    log.debug('call.partial_latency kind=%s latency_ms=%d', self.kind, round(latency * 1000))
+                    log.debug('call.partial_latency kind=%s latency_ms=%d queue_ms=%d '
+                              'asr_ms=%d translate_ms=%d',
+                              self.kind, round(latency * 1000), round(queue_ms),
+                              round(timings.get('asr_ms', 0)), round(timings.get('translate_ms', 0)))
                 self.engine._emit(self.gen, sub)
                 if len(self._last) > 40:
                     for key in list(self._last)[:-20]:

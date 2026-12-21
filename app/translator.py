@@ -52,6 +52,7 @@ class Translator:
     BATCH_URL = 'https://translate.googleapis.com/translate_a/t'
     MICROSOFT_URL = 'https://edge.microsoft.com/translate/translatetext'
     COOLDOWN_S = 30.0
+    MAX_GOOGLE_COOLDOWN_S = 600.0
 
     def __init__(self, timeout: float = 18.0, retries: int = 3, cache_size: int = 1500):
         self.timeout = timeout
@@ -61,6 +62,7 @@ class Translator:
         self._lock = threading.RLock()
         self._local = threading.local()
         self._google_until = 0.0
+        self._google_strikes = 0
 
     # ------------------------------------------------------------------ HTTP
     def _session(self) -> requests.Session:
@@ -79,14 +81,15 @@ class Translator:
         last: Exception | None = None
         for attempt in range(self.retries):
             try:
-                resp = self._session().request(method, url, timeout=self.timeout, **kwargs)
+                resp = self._session().request(method, url, timeout=min(self.timeout, 8.0), **kwargs)
                 if resp.status_code == 429:
-                    self._google_until = time.monotonic() + self.COOLDOWN_S
-                    log.warning('translate.google_rate_limited cooldown_s=%s', self.COOLDOWN_S)
+                    self._cool_down_google()
                     raise RateLimitError('HTTP 429')
                 if resp.status_code in (500, 502, 503, 504):
                     raise TranslationError(f'HTTP {resp.status_code}')
                 resp.raise_for_status()
+                if self._google_strikes:
+                    self._google_strikes = 0
                 return resp
             except RateLimitError:
                 # Do not retry 429 for every partial caption and grow a backlog.
@@ -122,6 +125,16 @@ class Translator:
     def _google_available(self) -> bool:
         return time.monotonic() >= self._google_until
 
+    def _cool_down_google(self) -> None:
+        # A 429 from this IP often lasts for hours. Probing every 30 s wastes a
+        # second per phrase and stalls live subtitles, so back off progressively.
+        self._google_strikes = min(self._google_strikes + 1, 6)
+        delay = min(self.COOLDOWN_S * (2 ** (self._google_strikes - 1)),
+                    self.MAX_GOOGLE_COOLDOWN_S)
+        self._google_until = time.monotonic() + delay
+        log.warning('translate.google_rate_limited cooldown_s=%.0f strikes=%d',
+                    delay, self._google_strikes)
+
     def _translate_microsoft(self, texts: list[str], target: str, source: str) -> list[TranslationItem] | None:
         """Second provider: Edge's no-key Microsoft translator, including auto-detect."""
         try:
@@ -130,7 +143,7 @@ class Translator:
                 self.MICROSOFT_URL,
                 params={'from': from_lang, 'to': target, 'isEnterpriseClient': 'false'},
                 json=[html.escape(text, quote=False) for text in texts],
-                timeout=min(self.timeout, 12.0),
+                timeout=min(self.timeout, 6.0),
             )
             if resp.status_code != 200:
                 log.warning('translate.microsoft_status status=%s', resp.status_code)

@@ -100,13 +100,15 @@ powershell -ExecutionPolicy Bypass -File .\install_shortcut.ps1
 |---|---|
 | Интерфейс | Python 3.12 · PySide6 (Qt 6) · Manrope · JetBrains Mono |
 | Речь | faster-whisper · CTranslate2 int8 · финал — Whisper base, частичные — tiny (они идут параллельно) |
-| Сегментация речи | WebRTC VAD + энергетический порог; partial после 1.0 с речи, финал после ~1 с тишины; latest-only очередь |
+| Сегментация речи | WebRTC VAD + энергетический порог; partial после 0.8 с, далее каждые 2.0 с; финал после ~1 с тишины; сброс короткого шума <120 мс |
 | Захват звука | soundcard: WASAPI loopback динамиков + микрофон |
 | OCR экрана | RapidOCR · PP-OCR v6 · ONNX Runtime |
 | Перевод | локальные EN/DE ↔ RU базы (696 пар) → Google Translate → Microsoft Translator fallback; батчи, кэш, 429-cooldown |
 | Тесты | `tests/` (см. `tests/README.md`) |
 
-Поток созвона: `loopback/микрофон → 16 kHz PCM → VAD-сегментация → Whisper → перевод → субтитры`. Частичные фразы идут через tiny и обновляются сразу; финал — через выбранную модель после паузы. Устаревшие partials не отправляются. Замеры и детали — в [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
+Поток созвона: `loopback/микрофон → 16 kHz PCM → VAD-сегментация → Whisper → перевод → субтитры`. Partial-фразы идут через tiny и обновляются сразу; финал — через выбранную модель после паузы. Финал имеет приоритет перед partial; готовый partial показывается, даже если в очереди уже следующий снимок; после финала опоздавшие partial отбрасываются.
+
+**1.9.0 — скорость и качество распознавания.** Тихий звук перед Whisper выравнивается по пику; у Whisper есть domain prompt и EN/RU hotwords для обоих направлений. VAD больше не «залипает» на 16 с после короткого шума <120 мс. Google 429 переводит переводчик на прогрессивный cooldown 30→600 с и Microsoft fallback без повторного торможения. Логи `call.final_latency` теперь показывают очередь, ASR и перевод отдельно. Замеры — в [docs/PERFORMANCE.md](docs/PERFORMANCE.md).
 
 ## Инженерное качество
 
@@ -123,7 +125,7 @@ powershell -ExecutionPolicy Bypass -File .\install_shortcut.ps1
 .\.venv\Scripts\python.exe tests\smoke_core.py
 ```
 
-`tests/test_offline.py` — 21 быстрая регрессия без сети и моделей: валидация настроек, все вхождения повторяющегося текста на экране, приоритет hit-test под курсором, контракт `CallEngine.process_transcript`, state machine `loading → active → stopped`, журнал, latest-only/final-priority планировщик, fast-partial routing, 429-cooldown, Microsoft fallback и локальные English/Deutsch-базы. `tests/test_screen_page_ui.py` — 3 headless UI-теста: «Начать» включает авто-режим и сворачивает окно, результат показывает overlay, устаревший результат после остановки игнорируется, ошибка экрана исчезает после успешного скана и не спамит уведомлениями. `tests/test_call_page_ui.py` — отмена загрузки речи кнопкой. `tests/test_hotkeys.py` — проверка Win32 `RegisterHotKey` и доставки `WM_HOTKEY`. Всего — **26 тестов**. `smoke_core.py` — интеграционный smoke с реальными переводчиком, OCR и Whisper. Конфигурация линтера и пакета — в `pyproject.toml`; CI — `.github/workflows/quality.yml`.
+`tests/test_offline.py` — 26 быстрых регрессий без сети и моделей: валидация настроек, все вхождения повторяющегося текста на экране, приоритет hit-test под курсором, контракт `CallEngine.process_transcript`, state machine `loading → active → stopped`, журнал, latest-only/final-priority планировщик, fast-partial routing, 429-cooldown, Microsoft fallback, локальные English/Deutsch-базы, VAD-сброс короткого шума, peak-нормализация звука, доменные промпты EN/RU и 429 backoff. `tests/test_screen_page_ui.py` — 3 headless UI-теста: «Начать» включает авто-режим и сворачивает окно, результат показывает overlay, устаревший результат после остановки игнорируется, ошибка экрана исчезает после успешного скана и не спамит уведомлениями. `tests/test_call_page_ui.py` — отмена загрузки речи кнопкой. `tests/test_hotkeys.py` — проверка Win32 `RegisterHotKey` и доставки `WM_HOTKEY`. Всего — **31 тест**. `smoke_core.py` — интеграционный smoke с реальными переводчиком, OCR и Whisper. Конфигурация линтера и пакета — в `pyproject.toml`; CI — `.github/workflows/quality.yml`.
 
 ## Ограничения и честные предупреждения
 - Сначала проверяются локальные English/Deutsch базы (точные фразы); затем публичный Google Translate, при лимите 429 — Microsoft Translator. Произвольные фразы без совпадения могут быть недоступны, если оба сервиса не ответили; показывается оригинал с предупреждением.

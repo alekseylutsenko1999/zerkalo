@@ -27,11 +27,11 @@ from app.knowledge import english_knowledge, german_knowledge, knowledge_base, n
 from app.ocr import OCRBlock
 from app.screen_engine import ScreenEngine
 from app.settings import DEFAULTS, sanitize_settings
-from app.speech import Transcription
+from app.speech import Transcription, WhisperEngine, normalize_audio_level
 from app.transcript import TranscriptEntry, format_transcript
 from app.translator import RateLimitError, TranslationItem, Translator
 from app.ui.screen_overlay import hit_test
-from app.vad import SpeechEvent
+from app.vad import FRAME, SpeechEvent, SpeechSegmenter
 
 
 class SettingsValidationTests(unittest.TestCase):
@@ -120,12 +120,15 @@ class _FakeWhisper:
         self.text = text
         self.loads = 0
         self.fast_calls = []
+        self.kwargs_calls = []
 
     def load(self) -> None:
         self.loads += 1
 
-    def transcribe(self, audio, language=None, hotwords=None, fast=False):
+    def transcribe(self, audio, language=None, hotwords=None, fast=False, initial_prompt=None):
         self.fast_calls.append(fast)
+        self.kwargs_calls.append({'language': language, 'hotwords': hotwords,
+                                  'initial_prompt': initial_prompt})
         return Transcription(text=self.text, language=language or 'en', language_probability=.99,
                              duration=len(audio) / 16000, min_logprob=-.1, max_no_speech=.1,
                              max_compression=1.0)
@@ -263,6 +266,69 @@ class EnglishKnowledgeBaseTests(unittest.TestCase):
         self.assertEqual(english_knowledge.lookup('I’m sorry', 'ru', 'en'), ('Мне жаль.', 'en'))
         self.assertEqual(english_knowledge.lookup('I would like to add a few points', 'ru', 'en'),
                          ('Я хотел бы добавить несколько пунктов.', 'en'))
+
+
+class VadAndPromptTests(unittest.TestCase):
+    def test_short_blip_does_not_lock_vad_collector(self) -> None:
+        class FakeVad:
+            on = True
+            def is_speech(self, pcm, sr):
+                return self.on
+
+        seg = SpeechSegmenter()
+        fv = FakeVad()
+        seg.vad = fv
+        x = (np.sin(np.arange(FRAME) * 2 * np.pi * 200 / 16000) * 0.1).astype(np.float32)
+        z = np.zeros(FRAME, dtype=np.float32)
+        for _ in range(3):
+            seg.feed(x)
+        self.assertTrue(seg._collecting)
+        fv.on = False
+        events = []
+        for _ in range(seg.silence_limit + 2):
+            events += seg.feed(z)
+        self.assertFalse(seg._collecting)     # blip was discarded, not stuck until 16 s
+        self.assertEqual(events, [])
+        fv.on = True
+        for _ in range(4):
+            seg.feed(x)
+        fv.on = False
+        for _ in range(seg.silence_limit + 2):
+            events += seg.feed(z)
+        self.assertTrue(any(e.final for e in events))
+
+    def test_quiet_audio_is_peak_normalized(self) -> None:
+        x = np.sin(np.arange(16000) * 2 * np.pi * 200 / 16000).astype(np.float32) * 0.01
+        out = normalize_audio_level(x)
+        self.assertAlmostEqual(float(np.max(np.abs(out))), 0.9, places=4)
+        self.assertEqual(float(np.max(np.abs(normalize_audio_level(np.zeros(160))))), 0.0)
+
+    def test_domain_prompts_and_hotwords_for_both_languages(self) -> None:
+        self.assertIn('software', (WhisperEngine.prompt_for('en') or '').lower())
+        self.assertIn('разработ', (WhisperEngine.prompt_for('ru') or '').lower())
+        self.assertIsNone(WhisperEngine.prompt_for('fr'))
+        self.assertIn('Kubernetes', WhisperEngine.HOTWORDS)
+        self.assertIn('микросервис', WhisperEngine.HOTWORDS_RU)
+
+    def test_call_passes_prompt_and_hotwords_by_language(self) -> None:
+        whisper = _FakeWhisper('Hello world')
+        eng = CallEngine(_FakeTranslator('Привет'), whisper)
+        ev = SpeechEvent(np.zeros(16000, dtype=np.float32), final=True, uid=1)
+        eng.process_transcript(0, 'incoming', 1, ev, language_hint='en')
+        eng.process_transcript(0, 'outgoing', 2, ev, target_lang='en')
+        self.assertIn('software', (whisper.kwargs_calls[0]['initial_prompt'] or '').lower())
+        self.assertIn('Kubernetes', whisper.kwargs_calls[0]['hotwords'])
+        self.assertIn('разработ', (whisper.kwargs_calls[1]['initial_prompt'] or '').lower())
+        self.assertIn('микросервис', whisper.kwargs_calls[1]['hotwords'])
+
+    def test_google_429_cooldown_backs_off(self) -> None:
+        tr = Translator()
+        with patch('app.translator.time.monotonic', return_value=100.0):
+            for _ in range(8):
+                tr._cool_down_google()
+            self.assertEqual(tr._google_strikes, 6)
+            self.assertEqual(tr._google_until, 700.0)   # cap 10 minutes
+            self.assertFalse(tr._google_available())
 
 
 class TranslatorFallbackTests(unittest.TestCase):

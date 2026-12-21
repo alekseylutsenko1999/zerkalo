@@ -30,6 +30,21 @@ _BAD = {
 }
 
 
+def normalize_audio_level(audio: np.ndarray) -> np.ndarray:
+    """Remove DC and peak-normalize each speech segment for Whisper."""
+    arr = np.ascontiguousarray(np.asarray(audio, dtype=np.float32).reshape(-1))
+    if arr.size == 0:
+        return arr
+    peak = float(np.max(np.abs(arr)))
+    if peak <= 1e-5:
+        return arr
+    arr = arr - float(np.mean(arr))
+    peak = float(np.max(np.abs(arr)))
+    if peak > 1e-5:
+        arr = arr * (0.9 / peak)
+    return arr
+
+
 def clean_transcript(text: str) -> str:
     t = _SPACE.sub(' ', text or '').strip()
     if not t or _TAG.match(t):
@@ -77,7 +92,28 @@ class WhisperEngine:
     """Local faster-whisper wrapper. One instance can be shared by both streams."""
 
     HOTWORDS = ('Python, FastAPI, Django, Docker, Kubernetes, backend, frontend, API, SQL, Git, '
-                'CI/CD, microservices, Zerkalo, ZERKALO')
+                'CI/CD, microservices, distributed systems, architecture, deployment, database, '
+                'testing, performance, latency, reliability, scalability, ZERKALO, Zerkalo')
+    HOTWORDS_RU = ('Python, FastAPI, Django, Docker, Kubernetes, бэкенд, фронтенд, API, SQL, Git, '
+                   'CI/CD, микросервисы, распределённые системы, архитектура, развёртывание, '
+                   'тестирование, база данных, производительность, задержка, надёжность, '
+                   'масштабируемость, ZERKALO, Zerkalo, Алексей')
+    CONTEXT_EN = ('English job interview and work conversation about software engineering. '
+                  'The speaker explains experience, projects, role and responsibilities, and answers '
+                  'technical questions about distributed systems, architecture, testing and deployment. '
+                  'Common questions: tell me about yourself; what are your strengths? '
+                  'Could you tell me about a challenging project?')
+    CONTEXT_RU = ('Собеседование и рабочая встреча по разработке программного обеспечения. '
+                  'Говорящий рассказывает об опыте, проектах, роли и обязанностях, отвечает на '
+                  'технические вопросы о распределённых системах, архитектуре, тестировании и '
+                  'развёртывании. Частые вопросы: расскажите о себе; каковы ваши сильные стороны? '
+                  'Расскажите о сложном проекте.')
+
+    @classmethod
+    def prompt_for(cls, language: str | None) -> str | None:
+        """Fixed bilingual domain prompt for Whisper's initial_prompt."""
+        return {'en': cls.CONTEXT_EN, 'ru': cls.CONTEXT_RU}.get(
+            (language or '').lower().split('-')[0])
 
     def __init__(self, model_key: str = 'base', cpu_threads: int | None = None):
         self.model_key = model_key
@@ -127,11 +163,13 @@ class WhisperEngine:
             self._detector = self._model
 
     def transcribe(self, audio: np.ndarray, language: str | None = None,
-                   hotwords: str | None = None, fast: bool = False) -> Transcription:
+                   hotwords: str | None = None, fast: bool = False,
+                   initial_prompt: str | None = None) -> Transcription:
         self.load()
         arr = np.ascontiguousarray(np.asarray(audio, dtype=np.float32).reshape(-1))
         if arr.size < 16000 * 0.15:
             return Transcription(text='', language=language or '', duration=arr.size / 16000)
+        arr = normalize_audio_level(arr)
         detected_prob = 0.0
         # Partial captions use the already-loaded tiny detector: ~2x faster
         # than base on this class of CPU and immediately superseded by a
@@ -140,8 +178,17 @@ class WhisperEngine:
         # concurrently, so a tiny partial never blocks a final base decode.
         use_fast = bool(fast and self._detector is not None and self._detector is not self._model)
         model = self._detector if use_fast else self._model
-        lock = self._fast_infer_lock if use_fast else self._infer_lock
-        with lock:
+        # Finals must win the CPU. Drop a partial decode while the main model is
+        # busy, or while another tiny decode is already running: a missing
+        # partial is better than delaying / losing the final caption.
+        if use_fast:
+            if self._infer_lock.locked() or not self._fast_infer_lock.acquire(blocking=False):
+                return Transcription(text='', language=language or '', duration=arr.size / 16000)
+            lock = self._fast_infer_lock
+        else:
+            lock = self._infer_lock
+            lock.acquire()
+        try:
             # Tiny model language ID is fast but not reliable on <3 s fragments.
             # For short first fragments let the main model detect language itself;
             # the call worker then reuses the confirmed language for later parts.
@@ -163,7 +210,7 @@ class WhisperEngine:
                 temperature=0.0, vad_filter=False, condition_on_previous_text=False,
                 without_timestamps=True, word_timestamps=False, no_speech_threshold=0.6,
                 compression_ratio_threshold=2.4, log_prob_threshold=-1.0,
-                hotwords=hotwords,
+                hotwords=hotwords, initial_prompt=initial_prompt,
             )
             parts: list[str] = []
             logprobs: list[float] = []
@@ -176,6 +223,8 @@ class WhisperEngine:
                     logprobs.append(float(getattr(seg, 'avg_logprob', 0.0) or 0.0))
                     no_speech.append(float(getattr(seg, 'no_speech_prob', 0.0) or 0.0))
                     compressions.append(float(getattr(seg, 'compression_ratio', 0.0) or 0.0))
+        finally:
+            lock.release()
         text = clean_transcript(' '.join(parts))
         lang = (getattr(info, 'language', '') or language or '').lower()
         prob = float(detected_prob) if detected_prob else float(getattr(info, 'language_probability', 0.0) or 0.0)

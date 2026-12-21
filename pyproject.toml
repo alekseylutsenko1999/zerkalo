@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "zerkalo"
-version = "1.8.0"
+version = "1.9.0"
 description = "Zerkalo — local-first desktop translator for calls, screen text and messages"
 authors = [{name = "Aleksei Lutsenko", email = "alekseylutsenko1999@gmail.com"}]
 license = {text = "PolyForm-Noncommercial-1.0.0"}

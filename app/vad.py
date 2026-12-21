@@ -34,11 +34,11 @@ class SpeechSegmenter:
         self._silence = 0
         self._last_voiced = 0
         self._uid = 0
-        self._noise = 0.005
+        self._noise = 0.003
         self._next_partial = 0.0
 
-        self.partial_start_s = 1.0
-        self.partial_every_s = 2.2
+        self.partial_start_s = 0.8
+        self.partial_every_s = 2.0
         self.silence_limit = 34          # ~1 s: keep phrases coherent
         self.min_voiced = 4              # 120 ms
         self.max_s = 16.0
@@ -104,30 +104,40 @@ class SpeechSegmenter:
             self._silence += 1
 
         duration = len(self._frames) * FRAME_MS / 1000.0
+        # End-of-turn gets priority over another partial.
+        if self._silence >= self.silence_limit:
+            if self._voiced >= self.min_voiced:
+                return self._finish(final=True)
+            # A <120 ms blip is not a phrase. Drop it and, crucially, reset the
+            # collector: before this fix it stayed open until max_s (16 s) and
+            # swallowed every following phrase into one useless recording.
+            self._discard()
+            return None
         # Early, tentative subtitles while a person is still speaking.
-        if (self._voiced >= self.min_voiced and duration >= self._next_partial
-                and self._silence <= self.silence_limit):
+        if self._voiced >= self.min_voiced and duration >= self._next_partial:
             self._next_partial = duration + self.partial_every_s
             return SpeechEvent(self._concat(), final=False, uid=self._uid)
-
-        if self._voiced >= self.min_voiced and self._silence >= self.silence_limit:
-            return self._finish(final=True)
         if duration >= self.max_s:
-            return self._finish(final=True)
+            if self._voiced >= self.min_voiced:
+                return self._finish(final=True)
+            self._discard()
         return None
 
     def _concat(self) -> np.ndarray:
         return np.ascontiguousarray(np.concatenate(self._frames), dtype=np.float32)
 
-    def _finish(self, final: bool) -> SpeechEvent:
-        # keep a little trailing context but trim most of the silence
-        end = min(len(self._frames), self._last_voiced + 1 + 8)
-        audio = np.ascontiguousarray(np.concatenate(self._frames[:end]), dtype=np.float32)
-        ev = SpeechEvent(audio, final=final, uid=self._uid)
+    def _discard(self) -> None:
         self._collecting = False
         self._frames = []
         self._voiced = 0
         self._silence = 0
         self._last_voiced = 0
         self._pre.clear()
+
+    def _finish(self, final: bool) -> SpeechEvent:
+        # keep a little trailing context but trim most of the silence
+        end = min(len(self._frames), self._last_voiced + 1 + 8)
+        audio = np.ascontiguousarray(np.concatenate(self._frames[:end]), dtype=np.float32)
+        ev = SpeechEvent(audio, final=final, uid=self._uid)
+        self._discard()
         return ev
