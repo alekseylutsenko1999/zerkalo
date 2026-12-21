@@ -110,10 +110,18 @@ class WhisperEngine:
                   'Расскажите о сложном проекте.')
 
     @classmethod
-    def prompt_for(cls, language: str | None) -> str | None:
-        """Fixed bilingual domain prompt for Whisper's initial_prompt."""
-        return {'en': cls.CONTEXT_EN, 'ru': cls.CONTEXT_RU}.get(
+    def hotwords_for(cls, language: str | None) -> str:
+        return cls.HOTWORDS_RU if (language or '').lower().startswith('ru') else cls.HOTWORDS
+
+    @classmethod
+    def prompt_for(cls, language: str | None, user_hint: str = '') -> str | None:
+        """Fixed bilingual domain prompt plus optional user vocabulary/topic hint."""
+        base = {'en': cls.CONTEXT_EN, 'ru': cls.CONTEXT_RU}.get(
             (language or '').lower().split('-')[0])
+        if base is None:
+            return None
+        hint = _SPACE.sub(' ', user_hint or '').strip()[:300]
+        return f'{base} {hint}'.strip()
 
     def __init__(self, model_key: str = 'base', cpu_threads: int | None = None):
         self.model_key = model_key

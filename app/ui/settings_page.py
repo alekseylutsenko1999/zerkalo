@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QLineEdit,
     QScrollArea,
     QSlider,
     QVBoxLayout,
@@ -67,6 +68,14 @@ class SettingsPage(QWidget):
         self.cmb_model.addItem('Tiny · максимум скорости, ниже точность', 'tiny')
         self.cmb_model.currentIndexChanged.connect(self._on_model_changed)
         ml.addWidget(self.cmb_model)
+        ml.addWidget(make_label('Свои термины и тема разговора', 'sectionTitle'))
+        self.ed_hint = QLineEdit()
+        self.ed_hint.setMaxLength(300)
+        self.ed_hint.setAccessibleName('Свои термины для распознавания речи')
+        self.ed_hint.setPlaceholderText('Например: Python, FastAPI, Kubernetes, вакансия backend-разработчика')
+        self.ed_hint.textChanged.connect(self._on_hint_changed)
+        ml.addWidget(self.ed_hint)
+        ml.addWidget(make_label('Необязательно. Имена, технологии, название компании или вакансии попадут в prompt Whisper — это повышает точность терминов.', 'tiny', wrap=True))
         ml.addWidget(make_label('Изменение применится при следующем запуске созвона.', 'tiny'))
         kb = knowledge_base.counts
         ml.addWidget(make_label(f'Локальные базы: English {kb.get("en", 0)} · Deutsch {kb.get("de", 0)} фраз · до сети', 'tiny'))
@@ -150,6 +159,7 @@ class SettingsPage(QWidget):
         key = str(get_setting('speech_model', 'base') or 'base')
         idx = self.cmb_model.findData(key)
         self.cmb_model.blockSignals(True); self.cmb_model.setCurrentIndex(idx if idx >= 0 else 0); self.cmb_model.blockSignals(False)
+        self.ed_hint.blockSignals(True); self.ed_hint.setText(str(get_setting('speech_hint', '') or '')); self.ed_hint.blockSignals(False)
         self.sw_original.blockSignals(True); self.sw_original.setChecked(bool(get_setting('show_original', True))); self.sw_original.blockSignals(False)
         val = int(round(float(get_setting('subtitle_scale', 1.0) or 1.0) * 100)); val = max(80, min(130, val))
         self.slider.blockSignals(True); self.slider.setValue(val); self.slider.blockSignals(False)
@@ -164,6 +174,9 @@ class SettingsPage(QWidget):
     def _on_model_changed(self, index: int) -> None:
         code = self.cmb_model.currentData() or 'base'
         set_value('speech_model', code)
+
+    def _on_hint_changed(self, text: str) -> None:
+        set_value('speech_hint', text)
 
     def _on_original_toggled(self, checked: bool) -> None:
         set_value('show_original', bool(checked))

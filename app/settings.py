@@ -12,6 +12,7 @@ from .paths import SETTINGS_FILE, ensure_data
 DEFAULTS: dict[str, Any] = {
     'target_lang': 'en',
     'speech_model': 'base',
+    'speech_hint': '',
     'incoming_device': '',      # '' = default speakers
     'outgoing_device': '',      # '' = default microphone
     'incoming_enabled': True,
@@ -68,6 +69,10 @@ def _coerce(key: str, value: Any) -> Any:
     if key == 'speech_model':
         model = str(value).lower() if isinstance(value, str) else ''
         return model if model in _MODELS else default
+    if key == 'speech_hint':
+        if not isinstance(value, str):
+            return default
+        return ' '.join(value.split())[:300]
     if key == 'target_lang':
         code = value.strip().lower() if isinstance(value, str) else ''
         return code if 2 <= len(code) <= 12 and code.replace('-', '').isalpha() else default

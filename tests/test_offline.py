@@ -63,6 +63,11 @@ class SettingsValidationTests(unittest.TestCase):
         self.assertEqual(out['target_lang'], 'en')
         self.assertIsInstance(out['screen_interval'], float)
 
+    def test_speech_hint_is_trimmed_and_bounded(self) -> None:
+        self.assertEqual(sanitize_settings({'speech_hint': '  Acme\n  Python  '})['speech_hint'], 'Acme Python')
+        self.assertEqual(len(sanitize_settings({'speech_hint': 'x' * 500})['speech_hint']), 300)
+        self.assertEqual(sanitize_settings({'speech_hint': 123})['speech_hint'], '')
+
     def test_non_dict_falls_back_to_defaults(self) -> None:
         self.assertEqual(sanitize_settings(None), DEFAULTS)
         self.assertEqual(sanitize_settings([1, 2, 3]), DEFAULTS)
@@ -297,6 +302,32 @@ class VadAndPromptTests(unittest.TestCase):
             events += seg.feed(z)
         self.assertTrue(any(e.final for e in events))
 
+    def test_punctuation_hint_ends_turn_earlier(self) -> None:
+        class FakeVad:
+            on = True
+            def is_speech(self, pcm, sr):
+                return self.on
+
+        seg = SpeechSegmenter()
+        fv = FakeVad()
+        seg.vad = fv
+        x = (np.sin(np.arange(FRAME) * 2 * np.pi * 200 / 16000) * 0.1).astype(np.float32)
+        z = np.zeros(FRAME, dtype=np.float32)
+        for _ in range(4):
+            seg.feed(x)
+        seg.note_partial_text(seg._uid, 'Hello world.')
+        self.assertTrue(seg._early_end)
+        seg.feed(x)
+        self.assertFalse(seg._early_end)   # speech resumed -> normal silence limit
+        seg.note_partial_text(seg._uid, 'Hello world.')
+        fv.on = False
+        events = []
+        for _ in range(23):
+            events += seg.feed(z)
+        self.assertFalse(any(e.final for e in events))
+        events += seg.feed(z)
+        self.assertTrue(any(e.final for e in events))  # 24 frames = 0.72 s, not 1.02 s
+
     def test_quiet_audio_is_peak_normalized(self) -> None:
         x = np.sin(np.arange(16000) * 2 * np.pi * 200 / 16000).astype(np.float32) * 0.01
         out = normalize_audio_level(x)
@@ -309,17 +340,28 @@ class VadAndPromptTests(unittest.TestCase):
         self.assertIsNone(WhisperEngine.prompt_for('fr'))
         self.assertIn('Kubernetes', WhisperEngine.HOTWORDS)
         self.assertIn('микросервис', WhisperEngine.HOTWORDS_RU)
+        self.assertIn('Acme Python', WhisperEngine.prompt_for('en', '  Acme  Python ') or '')
 
     def test_call_passes_prompt_and_hotwords_by_language(self) -> None:
         whisper = _FakeWhisper('Hello world')
         eng = CallEngine(_FakeTranslator('Привет'), whisper)
         ev = SpeechEvent(np.zeros(16000, dtype=np.float32), final=True, uid=1)
-        eng.process_transcript(0, 'incoming', 1, ev, language_hint='en')
-        eng.process_transcript(0, 'outgoing', 2, ev, target_lang='en')
+        eng.process_transcript(0, 'incoming', 1, ev, language_hint='en', speech_hint='Acme Python')
+        eng.process_transcript(0, 'outgoing', 2, ev, target_lang='en', speech_hint='Acme Python')
         self.assertIn('software', (whisper.kwargs_calls[0]['initial_prompt'] or '').lower())
         self.assertIn('Kubernetes', whisper.kwargs_calls[0]['hotwords'])
         self.assertIn('разработ', (whisper.kwargs_calls[1]['initial_prompt'] or '').lower())
         self.assertIn('микросервис', whisper.kwargs_calls[1]['hotwords'])
+        self.assertIn('Acme Python', whisper.kwargs_calls[1]['initial_prompt'])
+
+    def test_first_incoming_partial_gets_target_language_prompt(self) -> None:
+        whisper = _FakeWhisper('Hello world')
+        eng = CallEngine(_FakeTranslator('Привет'), whisper)
+        ev = SpeechEvent(np.zeros(16000, dtype=np.float32), final=False, uid=1)
+        eng.process_transcript(0, 'incoming', 1, ev)  # language_hint=None, target=en
+        self.assertEqual(whisper.kwargs_calls[0]['language'], None)
+        self.assertIn('software', (whisper.kwargs_calls[0]['initial_prompt'] or '').lower())
+        self.assertIn('Kubernetes', whisper.kwargs_calls[0]['hotwords'])
 
     def test_google_429_cooldown_backs_off(self) -> None:
         tr = Translator()

@@ -7,7 +7,7 @@ cd zerkalo
 .\.venv\Scripts\python.exe -m unittest discover -s tests -p "test_*.py" -v
 ```
 
-`test_offline.py` (26 тестов) + `test_screen_page_ui.py` (3 headless UI-теста) + `test_call_page_ui.py` (1 тест) + `test_hotkeys.py` (1 Win32-тест) = **31 тест** проверяют:
+`test_offline.py` (29 тестов) + `test_screen_page_ui.py` (3 headless UI-теста) + `test_call_page_ui.py` (1 тест) + `test_hotkeys.py` (1 Win32-тест) = **34 теста** проверяют:
 - валидацию/зажим `data/settings.json` и отказ от неизвестных ключей;
 - дедупликацию экранного OCR: одинаковый текст во всех вхождениях получает отдельный `ScreenItem` и hover-зону;
 - приоритет исходного OCR-бокса над расширенной плашкой соседа в `hit_test()`;

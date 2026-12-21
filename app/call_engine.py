@@ -64,7 +64,8 @@ class CallEngine:
 
     def start(self, *, incoming_device: str = '', outgoing_device: str = '',
               target_lang: str = 'en', incoming_enabled: bool = True,
-              outgoing_enabled: bool = True, incoming_language: str = 'auto') -> None:
+              outgoing_enabled: bool = True, incoming_language: str = 'auto',
+              speech_hint: str = '') -> None:
         if not incoming_enabled and not outgoing_enabled:
             log.warning('call.start_rejected reason=no_directions')
             if self.on_error:
@@ -86,6 +87,7 @@ class CallEngine:
                 'incoming_enabled': incoming_enabled,
                 'outgoing_enabled': outgoing_enabled,
                 'incoming_language': incoming_language or 'auto',
+                'speech_hint': (speech_hint or '')[:300],
             }
         log.info('call.start incoming=%s outgoing=%s target=%s',
                  incoming_enabled, outgoing_enabled, target_lang)
@@ -112,11 +114,12 @@ class CallEngine:
         workers: list[_DirectionWorker] = []
         if cfg.get('incoming_enabled'):
             w = _DirectionWorker(self, gen, 'incoming', cfg.get('incoming_device', ''),
-                                 'ru', cfg.get('incoming_language', 'auto'))
+                                 'ru', cfg.get('incoming_language', 'auto'),
+                                 cfg.get('speech_hint', ''))
             workers.append(w)
         if cfg.get('outgoing_enabled'):
             w = _DirectionWorker(self, gen, 'outgoing', cfg.get('outgoing_device', ''),
-                                 cfg.get('target_lang', 'en'), 'ru')
+                                 cfg.get('target_lang', 'en'), 'ru', cfg.get('speech_hint', ''))
             workers.append(w)
         with self._lock:
             if self._gen != gen or not self._active:
@@ -174,6 +177,7 @@ class CallEngine:
     def process_transcript(self, gen: int, kind: str, uid: int, ev: SpeechEvent,
                            incoming_language: str = 'auto', target_lang: str = 'en',
                            language_hint: str | None = None, fast: bool = False,
+                           speech_hint: str = '',
                            timings: dict[str, float] | None = None,
                            should_abort: Callable[[], bool] | None = None) -> CallSubtitle | None:
         """Transcribe, translate and emit one segment. Returns the subtitle for tests."""
@@ -187,10 +191,13 @@ class CallEngine:
         else:
             lang_hint = 'ru'
         asr_started = time.perf_counter()
-        hotwords = WhisperEngine.HOTWORDS if incoming else WhisperEngine.HOTWORDS_RU
+        # Until auto-detection confirms a language, use the user's chosen target
+        # language (English by default) as the prompt/hotwords hint for incoming
+        # speech. This gives the very first partial the domain vocabulary too.
+        prompt_lang = lang_hint or (target_lang if incoming else 'ru')
         tr = self.whisper.transcribe(ev.audio, language=lang_hint,
-                                     hotwords=hotwords,
-                                     initial_prompt=WhisperEngine.prompt_for(lang_hint),
+                                     hotwords=WhisperEngine.hotwords_for(prompt_lang),
+                                     initial_prompt=WhisperEngine.prompt_for(prompt_lang, speech_hint),
                                      fast=fast and not ev.final)
         if timings is not None:
             timings['asr_ms'] = round((time.perf_counter() - asr_started) * 1000, 1)
@@ -230,12 +237,13 @@ class CallEngine:
 
 class _DirectionWorker:
     def __init__(self, engine: CallEngine, gen: int, kind: str, device_name: str,
-                 target_lang: str, language: str):
+                 target_lang: str, language: str, speech_hint: str = ''):
         self.engine = engine
         self.gen = gen
         self.kind = kind
         self.target_lang = target_lang
         self.incoming_language = language
+        self.speech_hint = speech_hint
         self._stop = threading.Event()
         self._pending_cv = threading.Condition()
         self._pending: dict[int, SpeechEvent] = {}
@@ -316,6 +324,7 @@ class _DirectionWorker:
                     target_lang=self.target_lang,
                     language_hint=self._lang_hint,
                     fast=not ev.final,
+                    speech_hint=self.speech_hint,
                     timings=timings,
                     should_abort=(None if ev.final else
                                   lambda uid=ev.uid: self._has_pending_final(uid)),
@@ -342,6 +351,8 @@ class _DirectionWorker:
                     if sub.final:
                         self._finalized.add(ev.uid)
                     continue
+                if not sub.final and hasattr(self._segmenter, 'note_partial_text'):
+                    self._segmenter.note_partial_text(ev.uid, sub.text)
                 self._last[ev.uid] = (sub.text, sub.translated, sub.final)
                 if sub.final:
                     self._finalized.add(ev.uid)

@@ -509,6 +509,7 @@ class CallPage(QWidget):
             incoming_enabled=bool(self.sw_in.isChecked()),
             outgoing_enabled=bool(self.sw_out.isChecked()),
             incoming_language='auto',
+            speech_hint=str(get_setting('speech_hint', '') or ''),
         )
 
     def _save_choices(self) -> None:

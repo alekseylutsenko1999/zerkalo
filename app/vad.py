@@ -37,9 +37,11 @@ class SpeechSegmenter:
         self._noise = 0.003
         self._next_partial = 0.0
 
-        self.partial_start_s = 0.8
+        self.partial_start_s = 0.6
         self.partial_every_s = 2.0
         self.silence_limit = 34          # ~1 s: keep phrases coherent
+        self.early_silence_limit = 24    # ~0.72 s when last text ended a sentence
+        self._early_end = False
         self.min_voiced = 4              # 120 ms
         self.max_s = 16.0
 
@@ -99,13 +101,17 @@ class SpeechSegmenter:
         if voiced:
             self._voiced += 1
             self._silence = 0
+            self._early_end = False
             self._last_voiced = len(self._frames) - 1
         else:
             self._silence += 1
 
         duration = len(self._frames) * FRAME_MS / 1000.0
-        # End-of-turn gets priority over another partial.
-        if self._silence >= self.silence_limit:
+        # End-of-turn gets priority over another partial. If the last tiny
+        # transcript ended with .?!, wait 0.72 s instead of 1.02 s; a new voiced
+        # frame cancels this hint immediately.
+        end_limit = self.early_silence_limit if self._early_end else self.silence_limit
+        if self._silence >= end_limit:
             if self._voiced >= self.min_voiced:
                 return self._finish(final=True)
             # A <120 ms blip is not a phrase. Drop it and, crucially, reset the
@@ -123,11 +129,18 @@ class SpeechSegmenter:
             self._discard()
         return None
 
+    def note_partial_text(self, uid: int, text: str) -> None:
+        """Allow a shorter pause after a complete-looking sentence."""
+        if (self._collecting and uid == self._uid and self._voiced >= self.min_voiced
+                and (text or '').rstrip().endswith(('.', '?', '!'))):
+            self._early_end = True
+
     def _concat(self) -> np.ndarray:
         return np.ascontiguousarray(np.concatenate(self._frames), dtype=np.float32)
 
     def _discard(self) -> None:
         self._collecting = False
+        self._early_end = False
         self._frames = []
         self._voiced = 0
         self._silence = 0

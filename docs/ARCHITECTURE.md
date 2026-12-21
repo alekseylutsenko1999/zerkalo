@@ -32,8 +32,8 @@ Qt UI (главный поток)
 |---|---|
 | `app/call_engine.py` | двусторонний конвейер речи, эпохи поколений (`_gen`), latest-only планировщик частичных субтитров |
 | `app/audio.py` | `AudioCapture` (loopback/микрофон), 16 kHz mono, poll device list |
-| `app/vad.py` | WebRTC VAD + энергетический порог; partial, финал по тишине, сброс короткого шума <120 мс |
-| `app/speech.py` | WhisperEngine: main-модель для финала и tiny-модель для partial; domain prompt + hotwords; peak-нормализация; фильтр галлюцинаций |
+| `app/vad.py` | WebRTC VAD + энергетический порог; partial 0.6 с, финал 1.02 с (0.72 с после .?!); сброс короткого шума <120 мс |
+| `app/speech.py` | WhisperEngine: main-модель для финала и tiny-модель для partial; domain prompt + пользовательский hint + hotwords; peak-нормализация; фильтр галлюцинаций |
 | `app/translator.py` | Перевод: локальные EN/DE ↔ RU базы → Google (LRU-кэш, batching, retry) → Microsoft fallback, прогрессивный cooldown 30→600 с после 429 |
 | `app/knowledge.py` + `data/knowledge/{en,de}_ru.json` | 546 English ↔ RU и 150 Deutsch ↔ RU; комбинированный нормализованный lookup до сети |
 | `app/screen_engine.py` | захват → OCR → переводы; дедупликация текста с сохранением всех вхождений |
@@ -84,9 +84,9 @@ Qt UI (главный поток)
 
 - При HTTP 429 от Google `Translator` включает прогрессивный cooldown: 30 → 60 → 120 → 240 → 480 → 600 с (без повторов 429 на каждый partial) и переключается на Microsoft Translator Edge endpoint; при `auto` язык определяется им же. Для входящих CallEngine передаёт язык, распознанный Whisper. `translate_batch` (экран) тоже умеет fallback. Это убирает `chars=0` и очередь из retry-пауз.
 
-- VAD: первый partial через 0.8 с речи, далее каждые 2.0 с; финал — после 34 кадров тишины (~1.02 с). Если короткий шум <120 мс не набрал `min_voiced`, коллектор сбрасывается на `silence_limit`, а не висит до `max_s`.
+- VAD: первый partial через 0.6 с речи, далее каждые 2.0 с; финал — после 34 кадров тишины (~1.02 с). После partial, оканчивающегося на `.?!`, порог уменьшается до 24 кадров (0.72 с); новый voiced-кадр сбрасывает `_early_end`. Короткий шум <120 мс сбрасывается на `silence_limit` (`_discard()`), а не висит до `max_s`.
 - Partial caption всегда идёт через tiny-модель (она уже загружена как языковой детектор) — быстрее и сразу заменяется финалом на выбранной модели.
-- Перед Whisper сегмент вычитает DC и нормализуется по пику (0.9) — тихий микрофон/loopback распознаётся так же, как громкий. `WhisperEngine.prompt_for()` даёт EN/RU domain prompt; hotwords пополнены EN/RU IT-лексикой (включая русскую для исходящего потока).
+- Перед Whisper сегмент вычитает DC и нормализуется по пику (0.9) — тихий микрофон/loopback распознаётся так же, как громкий. `WhisperEngine.prompt_for(language, user_hint)` даёт EN/RU domain prompt + пользовательский текст из Settings «Свои термины и тема разговора» (≤300 символов); `speech_hint` проходит `CallPage → CallEngine.start → _DirectionWorker → process_transcript`. `hotwords_for(language)` выбирает EN/RU IT-лексику. До подтверждения языка входящего промпт и hotwords берутся из target-языка.
 - Финал важнее partial: он не ждёт fast lock; partial не запускается, пока main lock занят. Один pending-элемент на uid. Готовый partial публикуется, даже если пришёл более новый снапшот; после финала `_finalized` блокирует опоздавшие partial.
 - В `data/zerkalo.log` пишется `call.final_latency kind=... latency_ms=... queue_ms=... asr_ms=... translate_ms=... audio_s=... chars=...` (без текста) — стадии от события VAD до субтитра.
 
@@ -125,7 +125,7 @@ Qt UI (главный поток)
 
 ## Тестовая стратегия
 
-1. **Offline unit tests** (`tests/test_offline.py`, 26 тестов, без сети/моделей): валидация настроек, дедупликация экранного OCR со всеми вхождениями, приоритет hit-test, контракт `process_transcript`, запрет повторного перевода русского loopback, state machine `loading → active → stopped`, формат журнала.
+1. **Offline unit tests** (`tests/test_offline.py`, 29 тестов, без сети/моделей): валидация настроек, дедупликация экранного OCR со всеми вхождениями, приоритет hit-test, контракт `process_transcript`, запрет повторного перевода русского loopback, state machine `loading → active → stopped`, формат журнала.
 2. **Headless UI tests** (`tests/test_screen_page_ui.py`, 3 теста; `tests/test_call_page_ui.py`, 1 тест): старт экранного перевода включает auto и минимизирует окно, overlay ставится на результат, устаревший результат после стопа игнорируется; ошибка экрана исчезает после успеха/стопа; загрузка созвона отменяется повторным нажатием. `tests/test_hotkeys.py` — реальная Win32-регистрация и доставка WM_HOTKEY.
 3. **Smoke** (`tests/smoke_core.py`): реальный Google Translate, RapidOCR на фикстуре, VAD, Whisper EN/RU, фильтр галлюцинаций и регрессия дублей.
 4. **Ручной end-to-end** на Windows: TTS в Speakers → loopback → русские субтитры; TTS в микрофон → английские; `ScreenTextOverlay` — 45/45 контрольных точек, пустой экран → нет плашек; click-through; WDA.
