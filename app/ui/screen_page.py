@@ -1,8 +1,13 @@
 # Разработано alekseylutsenko1999@gmail.com · © 2026 Aleksei Lutsenko · PolyForm-Noncommercial-1.0.0
 from __future__ import annotations
 
+import sys
+import threading
+import time
+
 from PySide6.QtCore import QObject, QSize, Qt, QTimer, Signal
 from PySide6.QtWidgets import (
+    QApplication,
     QComboBox,
     QFrame,
     QHBoxLayout,
@@ -27,6 +32,8 @@ class ScreenBridge(QObject):
     result = Signal(object)
     status = Signal(str)
     error = Signal(str)
+    capture_begin = Signal()
+    capture_end = Signal()
 
 
 class ScreenPage(QWidget):
@@ -45,7 +52,12 @@ class ScreenPage(QWidget):
         self._bridge.result.connect(self._on_result, Qt.ConnectionType.QueuedConnection)
         self._bridge.status.connect(self._on_status, Qt.ConnectionType.QueuedConnection)
         self._bridge.error.connect(self._on_error, Qt.ConnectionType.QueuedConnection)
+        self._capture_hidden = threading.Event()
+        self._bridge.capture_begin.connect(self._hide_overlay_for_capture, Qt.ConnectionType.QueuedConnection)
+        self._bridge.capture_end.connect(self._show_overlay_after_capture, Qt.ConnectionType.QueuedConnection)
         self.engine = ScreenEngine(translator)
+        if sys.platform != 'win32' and hasattr(self.engine, 'set_capture_hooks'):
+            self.engine.set_capture_hooks(self._before_capture, self._after_capture)
         self.overlay: ScreenTextOverlay | None = None
         self._build_ui()
         self._refresh_monitors()
@@ -159,14 +171,14 @@ class ScreenPage(QWidget):
             self.btn_start.setProperty('mode', 'normal')
             self.hero_status.setText('●  ГОТОВО К ЗАПУСКУ')
             self.hero_status.setStyleSheet("font-family: 'JetBrains Mono'; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: #746A8E; padding: 7px 11px; border: 1px solid #DACFEB; border-radius: 12px; background: rgba(246, 240, 253, 235);")
-            self.hero_hint.setText('После запуска окно свернётся. Ctrl+Alt+Z — запустить или остановить из любого окна; управление также есть в трее.')
+            self.hero_hint.setText('После запуска окно свернётся. Ctrl+Alt+Z — запустить или остановить из любого окна; управление также есть в трее.' if sys.platform == 'win32' else 'После запуска окно свернётся. Остановить перевод можно кнопкой в главном окне ZERKALO.')
         else:
             self.btn_start.setText('Остановить перевод')
             self.btn_start.setIcon(theme.px_icon('square', '#B85C71', 18))
             self.btn_start.setProperty('mode', 'stop')
             self.hero_status.setText('●  ПЕРЕВОД РАБОТАЕТ')
             self.hero_status.setStyleSheet("font-family: 'JetBrains Mono'; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: #3D8C75; padding: 7px 11px; border: 1px solid #BFDED3; border-radius: 12px; background: rgba(234, 248, 242, 240);")
-            self.hero_hint.setText('Наведите курсор на иностранную надпись. Ctrl+Alt+Z — остановить; вернуться в ZERKALO можно из трея или панели задач.')
+            self.hero_hint.setText('Наведите курсор на иностранную надпись. Ctrl+Alt+Z — остановить; вернуться в ZERKALO можно из трея или панели задач.' if sys.platform == 'win32' else 'Наведите курсор на иностранную надпись. Остановить перевод можно кнопкой в главном окне ZERKALO.')
         self.hero_hint.setMinimumHeight(self.hero_hint.heightForWidth(620) + 2)
         self.btn_start.style().unpolish(self.btn_start); self.btn_start.style().polish(self.btn_start)
 
@@ -225,6 +237,34 @@ class ScreenPage(QWidget):
         if self.overlay is None:
             self.overlay = ScreenTextOverlay()
         return self.overlay
+
+    # ===================================================== capture hooks (Linux)
+    def _before_capture(self) -> None:
+        # X11 has no WDA_EXCLUDEFROMCAPTURE: our overlay would be OCRed again.
+        # Hide it in the GUI thread, wait for the window to leave the screen,
+        # then let ScreenEngine take a clean screenshot.
+        if self.overlay is None or not self.overlay.isVisible():
+            return
+        self._capture_hidden.clear()
+        self._bridge.capture_begin.emit()
+        self._capture_hidden.wait(0.6)
+        time.sleep(0.04)
+
+    def _after_capture(self) -> None:
+        self._bridge.capture_end.emit()
+
+    def _hide_overlay_for_capture(self) -> None:
+        try:
+            if self.overlay is not None:
+                self.overlay.hide()
+                QApplication.processEvents()
+        finally:
+            self._capture_hidden.set()
+
+    def _show_overlay_after_capture(self) -> None:
+        if self.state == 'continuous' and self.overlay is not None and self._last_result is not None:
+            self.overlay.show()
+            self.overlay.raise_()
 
     # ============================================================= callbacks
     def _on_status(self, status: str) -> None:

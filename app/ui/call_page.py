@@ -1,6 +1,7 @@
 # Разработано alekseylutsenko1999@gmail.com · © 2026 Aleksei Lutsenko · PolyForm-Noncommercial-1.0.0
 from __future__ import annotations
 
+import sys
 import time
 
 from PySide6.QtCore import QObject, QSize, Qt, QTimer, Signal
@@ -102,7 +103,8 @@ class CallPage(QWidget):
         self.status_badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.status_badge.setStyleSheet("font-family: 'JetBrains Mono'; font-size: 10px; font-weight: 600; letter-spacing: 1px; color: #746A8E; padding: 7px 11px; border: 1px solid #DACFEB; border-radius: 12px; background: rgba(246, 240, 253, 235);")
         hcol2.addWidget(self.status_badge, 0, Qt.AlignmentFlag.AlignRight)
-        head_hint = make_label('Совет: наденьте наушники  ·  Ctrl+Alt+C — старт/стоп', 'tiny')
+        hint_text = 'Совет: наденьте наушники' + ('  ·  Ctrl+Alt+C — старт/стоп' if sys.platform == 'win32' else '')
+        head_hint = make_label(hint_text, 'tiny')
         hcol2.addWidget(head_hint, 0, Qt.AlignmentFlag.AlignRight)
         header.addLayout(hcol2)
         root.addLayout(header)

@@ -83,6 +83,11 @@ class ScreenEngine:
                                             name='zerkalo-screen', daemon=True)
             self._thread.start()
 
+    def set_capture_hooks(self, before=None, after=None) -> None:
+        """Hooks around the raw screenshot (used on Linux to hide our own overlay)."""
+        self._before_capture = before
+        self._after_capture = after
+
     def update_options(self, *, auto: bool | None = None, interval: float | None = None):
         with self._lock:
             if auto is not None:
@@ -122,7 +127,15 @@ class ScreenEngine:
                 interval = self._interval
             self._status(gen, 'scanning')
             try:
-                frame = capture_monitor(monitor)
+                before_capture = self._before_capture
+                if before_capture is not None:
+                    before_capture()
+                try:
+                    frame = capture_monitor(monitor)
+                finally:
+                    after_capture = self._after_capture
+                    if after_capture is not None:
+                        after_capture()
                 t0 = time.time()
                 blocks = self.ocr.recognize(frame)
                 with self._lock:

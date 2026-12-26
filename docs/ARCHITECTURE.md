@@ -140,3 +140,9 @@ Qt UI (главный поток)
 - Публичный Google Translate web endpoint не SLA; при ошибке UI показывает оригинал и предупреждение.
 - Мультимониторность: один выбранный монитор. Для других мониторов — переключить в контроле «Монитор».
 - Источник речи исходящего направления — русский; переключение языка на лету не поддерживается.
+
+## Linux/X11 (VPS)
+
+- `docs/LINUX_VPS.md` — установка на Ubuntu 24.04 + xrdp/XFCE, запуск только со значка (нет службы/autostart), root PipeWire для xrdp.
+- `ScreenEngine.set_capture_hooks(before, after)` — на Linux `ScreenPage` скрывает overlay на время снимка и возвращает после (`capture_begin`/`capture_end` queued-сигналы). На Windows остаётся `WDA_EXCLUDEFROMCAPTURE`.
+- `sys.platform`-зависимые подсказки: Windows-горячие клавиши не показываются на Linux; `tray.unavailable` не является ошибкой.

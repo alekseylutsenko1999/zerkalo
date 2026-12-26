@@ -1,4 +1,4 @@
-# Зеркало — прямые зависимости (Python 3.12, Windows)
+# Зеркало — прямые зависимости (Python 3.12, Windows 10/11 и Linux x64)
 PySide6-Essentials==6.12.1
 shiboken6==6.12.1
 soundcard==0.4.6
