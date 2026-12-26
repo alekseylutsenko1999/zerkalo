@@ -93,3 +93,14 @@
 - [Apple Support: Use Live Translation on iPhone](https://support.apple.com/en-us/123720)
 - [Crow Translate on GitHub](https://github.com/crow-translate/crow-translate)
 - [Pot (pot-desktop) on GitHub](https://github.com/pot-app/pot-desktop)
+
+## Open-source референсы для call-режима (26.12.2026)
+
+Проверены публичные репозитории с похожей идеей. У всех разрешительные лицензии (MIT / Apache-2.0), но **код не копировался** — использованы только описанные ниже идеи, а наш код остаётся под PolyForm Noncommercial 1.0.0:
+
+- [QuentinFuxa/WhisperLiveKit](https://github.com/QuentinFuxa/WhisperLiveKit) — Apache-2.0. Ключевая идея: нельзя дробить речь на случайные куски; нужен VAD/буферизация и отдельный streaming-путь с промежуточными результатами. У нас: WebRTC VAD + tiny partial + base final, приоритет финала и сброс короткого шума.
+- [rioX432/live-translate](https://github.com/rioX432/live-translate) — MIT. Простая локальная цепочка `VAD → STT → перевод → overlay`; подтверждает наш local-first подход. У нас: локальные EN/DE/HE-фразари до сети, затем Google → Microsoft.
+- [OneMoreGres/ScreenTranslator](https://github.com/OneMoreGres/ScreenTranslator) — MIT. Идея непрерывного скриншот-OCR и наложения перевода; у нас свой hover-only overlay и OCR-батчи.
+- [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) — MIT (базовый движок, уже используется как зависимость).
+
+Итог: заимствуем не код, а практики — не терять конец фразы, не сравнивать языки через случайные обрывки, отдавать приоритет финальной реплике и не блокировать UI на сетевых неудачах. Это отражено в `app/vad.py`, `app/call_engine.py`, `app/speech.py` и тестах 1.11.0.

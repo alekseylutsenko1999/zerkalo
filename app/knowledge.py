@@ -32,6 +32,8 @@ _CONTRACTION_RE = re.compile(r'\b(' + '|'.join(re.escape(key) for key in _CONTRA
 def normalize_for_lookup(text: str) -> str:
     """Case/spacing/punctuation-insensitive lookup, with common contractions expanded."""
     value = (text or '').casefold().replace('\u2019', "'").replace('\u0451', '\u0435')
+    value = value.replace('\u05f3', "'").replace('\u05f4', '"')
+    value = re.sub(r'[\u0591-\u05c7]', '', value)   # Hebrew niqqud/cantillation
     value = re.sub(r"[^\w\s']", ' ', value)
     value = _WS.sub(' ', value).strip()
     return _CONTRACTION_RE.sub(lambda m: _CONTRACTIONS[m.group(1)], value)
@@ -95,7 +97,7 @@ class Phrasebook:
 
 
 class KnowledgeBase:
-    """Combined local lookup: English and German books, checked before network."""
+    """Combined local lookup: English, German and Hebrew books, before network."""
 
     def __init__(self, books: list[Phrasebook]):
         self._books = books
@@ -118,4 +120,5 @@ class KnowledgeBase:
 
 english_knowledge = Phrasebook('en', KNOWLEDGE_DIR / 'en_ru.json')
 german_knowledge = Phrasebook('de', KNOWLEDGE_DIR / 'de_ru.json')
-knowledge_base = KnowledgeBase([english_knowledge, german_knowledge])
+hebrew_knowledge = Phrasebook('he', KNOWLEDGE_DIR / 'he_ru.json')
+knowledge_base = KnowledgeBase([english_knowledge, german_knowledge, hebrew_knowledge])

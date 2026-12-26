@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
 
 from ..audio import list_loopback_devices, list_microphones
 from ..call_engine import CallEngine, CallSubtitle
-from ..languages import LANGUAGES
+from ..languages import LANGUAGES, has_rtl
 from ..settings import get as get_setting
 from ..settings import set_value
 from ..speech import WhisperEngine
@@ -623,6 +623,8 @@ class CallPage(QWidget):
             txt = sub.translated if sub.ok else sub.text
             if txt:
                 self.live_in.setText(elide(txt, 110) + ('' if sub.final else ' …'))
+                self.live_in.setLayoutDirection(Qt.LayoutDirection.RightToLeft if has_rtl(txt)
+                                                 else Qt.LayoutDirection.LeftToRight)
                 self.live_in.setStyleSheet('color: #3E3555; font-size: 14px; font-weight: 600;' if sub.ok else 'color: #99713C; font-size: 14px; font-weight: 600;')
             if not sub.ok and sub.final:
                 self.banner.show_message(f'Перевод недоступен: {sub.error} Показал оригинал.', 'warn', 6000)
@@ -635,6 +637,8 @@ class CallPage(QWidget):
             txt = sub.translated if sub.ok else sub.text
             if txt:
                 self.live_out.setText(elide(txt, 110) + ('' if sub.final else ' …'))
+                self.live_out.setLayoutDirection(Qt.LayoutDirection.RightToLeft if has_rtl(txt)
+                                                  else Qt.LayoutDirection.LeftToRight)
                 self.live_out.setStyleSheet('color: #3E3555; font-size: 14px; font-weight: 600;' if sub.ok else 'color: #99713C; font-size: 14px; font-weight: 600;')
             if not sub.ok and sub.final:
                 self.banner.show_message(f'Перевод недоступен: {sub.error} Показал оригинал.', 'warn', 6000)

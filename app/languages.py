@@ -1,6 +1,8 @@
 # Разработано alekseylutsenko1999@gmail.com · © 2026 Aleksei Lutsenko · PolyForm-Noncommercial-1.0.0
 from __future__ import annotations
 
+import re
+
 # code sent to Google Translate; native label; Russian name; Whisper language code
 _RAW = [
     ('en', 'English', 'Английский', 'en'),
@@ -119,3 +121,15 @@ _EN_NAMES = {
 def english_name(code: str | None) -> str:
     c = normalize_code(code)
     return _EN_NAMES.get(c, native_name(c) if c else '')
+
+_RTL_CHARS = re.compile('[\u0590-\u05FF\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF]')
+RTL_CODES = {'he', 'ar', 'fa', 'ur'}
+
+
+def is_rtl(code: str | None) -> bool:
+    base = normalize_code(code).split('-')[0].lower()
+    return base in RTL_CODES
+
+
+def has_rtl(text: str | None) -> bool:
+    return bool(_RTL_CHARS.search(text or ''))

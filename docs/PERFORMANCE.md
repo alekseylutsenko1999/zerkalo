@@ -17,6 +17,13 @@
 - **Google 429.** Cooldown теперь прогрессивный: 30 → 60 → 120 → 240 → 480 → 600 с (было 30 с и повторное торможение); один раз на провайдера, затем сразу Microsoft. Таймауты ограничены 8 с (Google) / 6 с (Microsoft), раньше зависание могло держать 18 с × retries.
 - **Наблюдаемость.** `call.final_latency` теперь пишет `queue_ms`, `asr_ms`, `translate_ms`, `audio_s`, `chars` — можно отличить очередь, модель и сеть.
 
+## 1.11.0
+
+- Локальная база Hebrew ↔ Russian (283 пары) и ивритский prompt/hotwords; RTL для ивритских субтитров во всех окнах.
+- Adaptive backpressure: после final с `asr_ms > 2500` partial-декоды глушатся на 10 с, чтобы очередь финалов рассосалась; partial не обязан идти в ущерб финальным субтитрам.
+- Hotfix гонки остановки: `_bootstrap` стартует воркеров под `CallEngine._lock`, `_DirectionWorker.start()` дважды проверяет `_stop`; отмена во время загрузки не оставляет AudioCapture висеть.
+- Добавлены 4 регрессии (всего 38 тестов).
+
 ## Дополнительно в 1.10.0
 
 - **Свой промпт.** В Настройках появилось поле «Свои термины и тема разговора» (`speech_hint`, до 300 символов). Оно добавляется к domain prompt Whisper и доходит до `WhisperEngine.prompt_for()`. Поле необязательное; если пустое — работает прежний EN/RU доменный prompt.
@@ -43,6 +50,6 @@
 
 ## Проверки
 
-- 34 теста: VAD short-blip, пунктуационный ранний финал, нормализация громкости, domain prompt/hotwords, speech_hint, 429 backoff, latest-only/final-priority планировщик и fast-partial routing.
+- 38 тестов: VAD short-blip, пунктуационный ранний финал, нормализация громкости, domain prompt/hotwords, speech_hint, 429 backoff, latest-only/final-priority планировщик, fast-partial routing, Hebrew/RTL и stop-во-время-загрузки.
 - `tests/smoke_core.py` — реальные Google/Microsoft, OCR, VAD, Whisper EN/RU.
 - Реальный benchmark: 43-секундный двухсторонний прогон, описанный выше (временный скрипт, не входит в репозиторий).

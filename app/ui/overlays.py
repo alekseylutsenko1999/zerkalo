@@ -25,7 +25,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..languages import english_name, name_ru
+from ..languages import english_name, has_rtl, name_ru
 from . import theme
 from .widgets import FadeInLabel, IconButton
 
@@ -115,10 +115,18 @@ class IncomingSubtitleOverlay(QWidget):
         else:
             self.lang_label.setText('ЛЮБОЙ ЯЗЫК  →  РУССКИЙ')
 
+    @staticmethod
+    def _set_text_direction(label: QLabel, rtl: bool) -> None:
+        label.setLayoutDirection(Qt.LayoutDirection.RightToLeft if rtl else Qt.LayoutDirection.LeftToRight)
+        align = Qt.AlignmentFlag.AlignRight if rtl else Qt.AlignmentFlag.AlignLeft
+        label.setAlignment(align | Qt.AlignmentFlag.AlignVCenter)
+
     def _placeholder(self, text: str, hint: bool = False) -> None:
         self._has_text = False
         self.original.hide()
         self.translation.setText(text)
+        self._set_text_direction(self.original, False)
+        self._set_text_direction(self.translation, False)
         color = '#8C83A0' if hint else '#6F6689'
         self.translation.setStyleSheet(f'color: {color}; font-size: 23px; font-weight: 500;')
         self.dot.setStyleSheet('background: #55A9B3; border-radius: 4px;')
@@ -147,6 +155,8 @@ class IncomingSubtitleOverlay(QWidget):
             self.translation.setStyleSheet("color: #3B3352; font-size: 27px; font-weight: 700;")
             self.dot.setStyleSheet('background: #61AD92; border-radius: 4px;')
             self.translation.fade_in()
+        self._set_text_direction(self.original, has_rtl(self.original.text()))
+        self._set_text_direction(self.translation, has_rtl(self.translation.text()))
         self._relayout()
 
     def set_scale(self, scale: float) -> None:
@@ -328,9 +338,16 @@ class PresenterWindow(QWidget):
         self._update_language_labels()
         self._fit_caption()
 
+    def _direction_caption(self) -> None:
+        rtl = has_rtl(self.caption.text())
+        self.caption.setLayoutDirection(Qt.LayoutDirection.RightToLeft if rtl else Qt.LayoutDirection.LeftToRight)
+        align = Qt.AlignmentFlag.AlignRight if rtl else Qt.AlignmentFlag.AlignCenter
+        self.caption.setAlignment(align | Qt.AlignmentFlag.AlignVCenter)
+
     def set_waiting(self) -> None:
         self._has_caption = False
         self.caption.setText('Listening for speech…')
+        self._direction_caption()
         self._base_size = 30; self._caption_color = '#8D84A4'; self._caption_weight = 600
         self._fit_caption()
 
@@ -342,6 +359,7 @@ class PresenterWindow(QWidget):
             self._fit_caption()
             return
         self.caption.setText(text or original or '…')
+        self._direction_caption()
         self._base_size = 44; self._caption_color = '#3B3352'; self._caption_weight = 700
         self._fit_caption()
         self.caption.fade_in()

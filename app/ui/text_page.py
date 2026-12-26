@@ -18,7 +18,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from ..languages import LANGUAGES, RUSSIAN, name_ru, native_name, normalize_code
+from ..languages import LANGUAGES, RUSSIAN, has_rtl, name_ru, native_name, normalize_code
 from ..settings import get as get_setting
 from ..settings import set_value
 from ..translator import TranslationItem, translator
@@ -133,8 +133,14 @@ class TextPage(QWidget):
     def _on_target_changed(self, index: int) -> None:
         set_value('text_target', self.cmb_tgt.currentData() or 'ru')
 
+    @staticmethod
+    def _apply_direction(widget, text: str) -> None:
+        widget.setLayoutDirection(Qt.LayoutDirection.RightToLeft if has_rtl(text)
+                                  else Qt.LayoutDirection.LeftToRight)
+
     def _on_text_changed(self) -> None:
         self._timer.start()
+        self._apply_direction(self.inp, self.inp.toPlainText())
         self._update_chars()
 
     def _update_chars(self) -> None:
@@ -143,6 +149,7 @@ class TextPage(QWidget):
 
     def _clear(self) -> None:
         self.inp.clear(); self.out.clear(); self._last_item = None
+        self._apply_direction(self.inp, ''); self._apply_direction(self.out, '')
         self.btn_copy.setEnabled(False); self.detected_label.setText(''); self.result_note.setText('')
         self.result_lang.setText('РУССКИЙ')
         self.inp.setFocus()
@@ -182,6 +189,7 @@ class TextPage(QWidget):
             return
         self._last_item = item
         self.out.setPlainText(item.translated)
+        self._apply_direction(self.out, item.translated)
         self.btn_copy.setEnabled(True)
         detected = item.detected or ''
         if detected:

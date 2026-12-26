@@ -98,6 +98,13 @@ class WhisperEngine:
                    'CI/CD, микросервисы, распределённые системы, архитектура, развёртывание, '
                    'тестирование, база данных, производительность, задержка, надёжность, '
                    'масштабируемость, ZERKALO, Zerkalo, Алексей')
+    HOTWORDS_HE = ('Python, FastAPI, Django, Docker, Kubernetes, API, SQL, Git, CI/CD, '
+                    'מיקרו־שירותים, מערכות מבוזרות, ארכיטקטורה, פריסה, בדיקות, '
+                    'בסיס נתונים, ביצועים, זמינות, ZERKALO, Zerkalo')
+    CONTEXT_HE = ('שיחת ריאיון עבודה או פגישת צוות על פיתוח תוכנה. הדובר מספר על הניסיון, '
+                  'פרויקטים, התפקיד והאחריות שלו, ועונה על שאלות טכניות בנושא מערכות '
+                  'מבוזרות, ארכיטקטורה, בדיקות ופריסה. שאלות נפוצות: ספר לי על עצמך; '
+                  'מה הנקודות החזקות שלך? ספר לי על פרויקט מאתגר.')
     CONTEXT_EN = ('English job interview and work conversation about software engineering. '
                   'The speaker explains experience, projects, role and responsibilities, and answers '
                   'technical questions about distributed systems, architecture, testing and deployment. '
@@ -111,13 +118,14 @@ class WhisperEngine:
 
     @classmethod
     def hotwords_for(cls, language: str | None) -> str:
-        return cls.HOTWORDS_RU if (language or '').lower().startswith('ru') else cls.HOTWORDS
+        code = (language or '').lower().split('-')[0]
+        return {'ru': cls.HOTWORDS_RU, 'he': cls.HOTWORDS_HE}.get(code, cls.HOTWORDS)
 
     @classmethod
     def prompt_for(cls, language: str | None, user_hint: str = '') -> str | None:
         """Fixed bilingual domain prompt plus optional user vocabulary/topic hint."""
-        base = {'en': cls.CONTEXT_EN, 'ru': cls.CONTEXT_RU}.get(
-            (language or '').lower().split('-')[0])
+        base = {'en': cls.CONTEXT_EN, 'ru': cls.CONTEXT_RU,
+                'he': cls.CONTEXT_HE}.get((language or '').lower().split('-')[0])
         if base is None:
             return None
         hint = _SPACE.sub(' ', user_hint or '').strip()[:300]

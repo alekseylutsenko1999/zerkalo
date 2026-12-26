@@ -121,15 +121,19 @@ class CallEngine:
             w = _DirectionWorker(self, gen, 'outgoing', cfg.get('outgoing_device', ''),
                                  cfg.get('target_lang', 'en'), 'ru', cfg.get('speech_hint', ''))
             workers.append(w)
+        # Start the workers while holding the same lock as stop(): otherwise
+        # stop() could see the registered workers, call stop() before they have
+        # started, and then start() would revive the capture and leak it.
         with self._lock:
             if self._gen != gen or not self._active:
                 return
             for w in workers:
                 self._workers[w.kind] = w
-        for w in workers:
-            w.start()
-        log.info('call.active')
-        self._state(gen, 'active')
+            for w in workers:
+                w.start()
+        if self._valid(gen):
+            log.info('call.active')
+            self._state(gen, 'active')
 
     def stop(self) -> None:
         with self._lock:
@@ -252,6 +256,7 @@ class _DirectionWorker:
         self._last: dict[int, tuple[str, str, bool]] = {}
         self._lang_hint: str | None = None
         self._lang_hint_at = 0.0
+        self._partials_muted_until = 0.0
         self._proc_thread: threading.Thread | None = None
         self.capture = engine.capture_cls(
             kind, device_name,
@@ -261,10 +266,16 @@ class _DirectionWorker:
         )
 
     def start(self) -> None:
+        if self._stop.is_set():
+            return
         self._proc_thread = threading.Thread(target=self._process_loop,
                                              name=f'zerkalo-asr-{self.kind}', daemon=True)
         self._proc_thread.start()
+        if self._stop.is_set():
+            return
         self.capture.start()
+        if self._stop.is_set():
+            self.capture.stop()
 
     def stop(self) -> None:
         self._stop.set()
@@ -312,6 +323,8 @@ class _DirectionWorker:
                 break
             if not ev.final and ev.uid in self._finalized:
                 continue  # a late snapshot of a phrase that was already finalized
+            if not ev.final and time.monotonic() < self._partials_muted_until:
+                continue  # under CPU pressure give every cycle to finals
             if (self.kind == 'incoming' and self.incoming_language == 'auto'
                     and self._lang_hint and time.monotonic() - self._lang_hint_at > 120.0):
                 self._lang_hint = None
@@ -360,6 +373,13 @@ class _DirectionWorker:
                 latency = now - ev.created_at
                 queue_ms = max(0.0, dequeued_at - ev.created_at) * 1000
                 if sub.final:
+                    if timings.get('asr_ms', 0.0) > 2500.0:
+                        # Slow model under real call load: stop burning CPU on
+                        # tentative tiny decodes for a few seconds so the finals
+                        # (the captions the user actually needs) catch up.
+                        self._partials_muted_until = time.monotonic() + 10.0
+                        log.info('call.partials_muted kind=%s asr_ms=%d for_s=10',
+                                 self.kind, round(timings.get('asr_ms', 0.0)))
                     log.info(
                         'call.final_latency kind=%s latency_ms=%d queue_ms=%d asr_ms=%d '
                         'translate_ms=%d audio_s=%.1f chars=%d',

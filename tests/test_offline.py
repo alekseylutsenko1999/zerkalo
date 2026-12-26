@@ -23,7 +23,8 @@ sys.path.insert(0, str(ROOT))
 from PySide6.QtCore import QPointF, QRectF
 
 from app.call_engine import CallEngine, _DirectionWorker
-from app.knowledge import english_knowledge, german_knowledge, knowledge_base, normalize_for_lookup
+from app.knowledge import english_knowledge, german_knowledge, hebrew_knowledge, knowledge_base, normalize_for_lookup
+from app.languages import has_rtl, is_rtl
 from app.ocr import OCRBlock
 from app.screen_engine import ScreenEngine
 from app.settings import DEFAULTS, sanitize_settings
@@ -252,6 +253,7 @@ class EnglishKnowledgeBaseTests(unittest.TestCase):
     def test_german_phrasebook_loads_and_aggregates_with_english(self) -> None:
         self.assertGreaterEqual(knowledge_base.counts['en'], 500)
         self.assertEqual(knowledge_base.counts['de'], 150)
+        self.assertEqual(knowledge_base.counts['he'], 283)
         self.assertEqual(knowledge_base.lookup('Guten Morgen!', 'ru', 'auto'), ('Доброе утро!', 'de'))
         self.assertEqual(german_knowledge.lookup('до свидания', 'de', 'ru'), ('Auf Wiedersehen.', 'ru'))
         self.assertIsNone(german_knowledge.lookup('Good morning!', 'ru', 'en'))
@@ -271,6 +273,55 @@ class EnglishKnowledgeBaseTests(unittest.TestCase):
         self.assertEqual(english_knowledge.lookup('I’m sorry', 'ru', 'en'), ('Мне жаль.', 'en'))
         self.assertEqual(english_knowledge.lookup('I would like to add a few points', 'ru', 'en'),
                          ('Я хотел бы добавить несколько пунктов.', 'en'))
+
+    def test_stop_during_model_load_never_creates_capture(self) -> None:
+        import threading as _th
+        class SlowWhisper(_FakeWhisper):
+            def __init__(self):
+                super().__init__('Hi')
+                self.loading = _th.Event()
+                self.release = _th.Event()
+            def load(self):
+                self.loading.set()
+                self.release.wait(2.0)
+        class TrackingCapture(_FakeCapture):
+            instances = []
+            def __init__(self, *args, **kwargs):
+                super().__init__(*args, **kwargs)
+                TrackingCapture.instances.append(self)
+        whisper = SlowWhisper()
+        eng = CallEngine(_FakeTranslator(), whisper, capture_cls=TrackingCapture)
+        eng.start(incoming_enabled=True, outgoing_enabled=False)
+        self.assertTrue(whisper.loading.wait(1.0))
+        eng.stop()
+        whisper.release.set()
+        time.sleep(0.1)
+        self.assertFalse(eng.active)
+        self.assertEqual(TrackingCapture.instances, [])
+
+
+class HebrewKnowledgeTests(unittest.TestCase):
+    def test_hebrew_phrasebook_is_bidirectional_and_shared(self) -> None:
+        self.assertEqual(hebrew_knowledge.lookup('שלום!', 'ru', 'he'), ('Привет!', 'he'))
+        self.assertEqual(knowledge_base.lookup('Привет!', 'he', 'ru'), ('שלום!', 'ru'))
+        self.assertEqual(knowledge_base.lookup('  בוקר טוב!!! ', 'ru'), ('Доброе утро!', 'he'))
+        self.assertEqual(knowledge_base.lookup('תודה', 'ru', 'he'), ('Спасибо.', 'he'))
+        self.assertEqual(knowledge_base.counts['he'], 283)
+        self.assertIsNone(hebrew_knowledge.lookup('Hello', 'ru', 'en'))
+
+    def test_hebrew_lookup_ignores_niqqud_and_punctuation(self) -> None:
+        self.assertEqual(normalize_for_lookup('שָׁלוֹם!!!'), 'שלום')
+        self.assertEqual(hebrew_knowledge.lookup('שָׁלוֹם', 'ru', 'he'), ('Привет!', 'he'))
+
+    def test_hebrew_prompt_and_rtl_helpers(self) -> None:
+        self.assertTrue(is_rtl('he'))
+        self.assertFalse(is_rtl('en'))
+        self.assertTrue(has_rtl('שלום'))
+        self.assertFalse(has_rtl('Hello'))
+        p = WhisperEngine.prompt_for('he') or ''
+        self.assertIn('ריאיון', p)
+        self.assertIn('מיקרו', WhisperEngine.hotwords_for('he'))
+        self.assertIn('ריאיון', WhisperEngine.prompt_for('he', 'ריאיון מפתח תוכנה') or '')
 
 
 class VadAndPromptTests(unittest.TestCase):

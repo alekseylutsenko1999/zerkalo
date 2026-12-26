@@ -78,7 +78,7 @@ class SettingsPage(QWidget):
         ml.addWidget(make_label('Необязательно. Имена, технологии, название компании или вакансии попадут в prompt Whisper — это повышает точность терминов.', 'tiny', wrap=True))
         ml.addWidget(make_label('Изменение применится при следующем запуске созвона.', 'tiny'))
         kb = knowledge_base.counts
-        ml.addWidget(make_label(f'Локальные базы: English {kb.get("en", 0)} · Deutsch {kb.get("de", 0)} фраз · до сети', 'tiny'))
+        ml.addWidget(make_label(f'Локальные базы: English {kb.get("en", 0)} · Deutsch {kb.get("de", 0)} · Иврит {kb.get("he", 0)} фраз · до сети', 'tiny'))
         left.addWidget(model_card)
 
         # ---------------------------------------------- appearance card
