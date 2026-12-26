@@ -145,6 +145,12 @@ class CallEngine:
             self.levels = {'incoming': 0.0, 'outgoing': 0.0}
         for w in workers:
             w.stop()
+        close = getattr(self.whisper, 'close', None)
+        if callable(close):
+            try:
+                close()  # remote Whisper: drop the SSH worker and free VPS RAM now
+            except Exception:
+                log.exception('call.whisper_close_failed')
         if was_active:
             log.info('call.stopped')
         if was_active and self.on_state:

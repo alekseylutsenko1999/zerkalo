@@ -50,6 +50,6 @@
 
 ## Проверки
 
-- 38 тестов: VAD short-blip, пунктуационный ранний финал, нормализация громкости, domain prompt/hotwords, speech_hint, 429 backoff, latest-only/final-priority планировщик, fast-partial routing, Hebrew/RTL и stop-во-время-загрузки.
+- 40 тестов: VAD short-blip, пунктуационный ранний финал, нормализация громкости, domain prompt/hotwords, speech_hint, 429 backoff, latest-only/final-priority планировщик, fast-partial routing, Hebrew/RTL и stop-во-время-загрузки.
 - `tests/smoke_core.py` — реальные Google/Microsoft, OCR, VAD, Whisper EN/RU.
 - Реальный benchmark: 43-секундный двухсторонний прогон, описанный выше (временный скрипт, не входит в репозиторий).

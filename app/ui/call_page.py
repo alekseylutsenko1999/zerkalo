@@ -20,6 +20,8 @@ from PySide6.QtWidgets import (
 from ..audio import list_loopback_devices, list_microphones
 from ..call_engine import CallEngine, CallSubtitle
 from ..languages import LANGUAGES, has_rtl
+from ..remote_whisper import RemoteWhisperEngine
+from ..remote_whisper import enabled as remote_whisper_enabled
 from ..settings import get as get_setting
 from ..settings import set_value
 from ..speech import WhisperEngine
@@ -454,14 +456,25 @@ class CallPage(QWidget):
         if self.engine is None or self._engine_key != key:
             if self.engine is not None:
                 self.engine.stop()
+                self._close_whisper(self.engine)
+            engine_cls = RemoteWhisperEngine if remote_whisper_enabled() else WhisperEngine
             self.engine = CallEngine(
-                translator, WhisperEngine(key),
+                translator, engine_cls(key),
                 on_event=lambda s: self._bridge.subtitle.emit(s),
                 on_error=lambda k, m: self._bridge.error.emit(k, m),
                 on_state=lambda s: self._bridge.state.emit(s),
             )
             self._engine_key = key
         return self.engine
+
+    @staticmethod
+    def _close_whisper(engine) -> None:
+        close = getattr(getattr(engine, 'whisper', None), 'close', None)
+        if callable(close):
+            try:
+                close()
+            except Exception:
+                pass
 
     def _reset_session_texts(self) -> None:
         self._counts = {'incoming': 0, 'outgoing': 0}
@@ -680,6 +693,7 @@ class CallPage(QWidget):
                 self.engine.stop()
             except Exception:
                 pass
+            self._close_whisper(self.engine)
         for w in (self.overlay, self.presenter):
             if w is not None:
                 try:

@@ -8,6 +8,7 @@ data/error.log
 data/zerkalo.lock
 .venv/
 data/zerkalo.log*
+data/hybrid-launch.log
 models/
 .ruff_cache/
 .pytest_cache/

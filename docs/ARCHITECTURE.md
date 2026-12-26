@@ -146,3 +146,11 @@ Qt UI (главный поток)
 - `docs/LINUX_VPS.md` — установка на Ubuntu 24.04 + xrdp/XFCE, запуск только со значка (нет службы/autostart), root PipeWire для xrdp.
 - `ScreenEngine.set_capture_hooks(before, after)` — на Linux `ScreenPage` скрывает overlay на время снимка и возвращает после (`capture_begin`/`capture_end` queued-сигналы). На Windows остаётся `WDA_EXCLUDEFROMCAPTURE`.
 - `sys.platform`-зависимые подсказки: Windows-горячие клавиши не показываются на Linux; `tray.unavailable` не является ошибкой.
+
+## Гибридный звонок (1.13)
+
+- `ZERKALO_REMOTE_WHISPER=1`: `CallPage._ensure_engine` создаёт `RemoteWhisperEngine` (`app/remote_whisper.py`). Он поднимает один SSH-процесс на модель и общается JSON-строками back-to-back (stdin/stdout), без сетевых портов.
+- Сервер: `python -m app.remote_whisper_core --model base` → `WhisperEngine` + ThreadPoolExecutor, PCM int16 → base64. Ответ возвращает `Transcription`-поля. Серверный процесс завершается на EOF.
+- Локально остаются `soundcard`, `SpeechSegmenter`/VAD, UI/overlay, OCR экрана и перевод. `warmup()` пропускает `faster_whisper` при remote-флаге.
+- `CallEngine.stop()` вызывает `whisper.close()` (если он есть): `RemoteWhisperEngine.close()` закрывает SSH stdin. Следующий start снова вызовет `load()`.
+- Подробности: `docs/HYBRID_COMPUTE.md`.

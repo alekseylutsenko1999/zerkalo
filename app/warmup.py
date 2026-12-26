@@ -1,6 +1,8 @@
 # Разработано alekseylutsenko1999@gmail.com · © 2026 Aleksei Lutsenko · PolyForm-Noncommercial-1.0.0
 from __future__ import annotations
 
+import os
+
 
 def warmup() -> None:
     """Import large optional stacks on the main thread before any workers start.
@@ -14,6 +16,9 @@ def warmup() -> None:
         from rapidocr import RapidOCR  # noqa: F401
     except Exception:
         pass
+    if os.environ.get('ZERKALO_REMOTE_WHISPER', '').strip().lower() in {'1', 'true', 'yes', 'on'}:
+        return  # the neural decoder lives on the VPS; no local model import
+
     try:
         from faster_whisper import WhisperModel  # noqa: F401
     except Exception:

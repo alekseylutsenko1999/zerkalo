@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.13.0 — 2026-12-26
+
+- Гибридный режим звонка: локальные интерфейс, `soundcard`-захват, WebRTC VAD, экранный OCR и перевод; Whisper base/tiny — на VPS по SSH stdin/stdout (`app/remote_whisper_core.py`, `app/remote_whisper.py`).
+- `CallPage` выбирает `RemoteWhisperEngine` по `ZERKALO_REMOTE_WHISPER=1`; `warmup()` в этом режиме не импортирует `faster_whisper` локально.
+- `CallEngine.stop()` закрывает remote-worker; после остановки звонка или приложения VPS-процесс завершается (RAM освобождается). Без флага локальный режим не меняется.
+- 2 теста remote-Whisper; всего 40 тестов.
+
 ## 1.12.0 — 2026-12-26
 
 - ZERKALO запускается в Linux/X11-сессии (Ubuntu 24.04, xrdp/XFCE): интерфейс, OCR, Whisper и экранный захват работают; глобальные Windows-горячие клавиши на Linux не обещаются.
