@@ -90,4 +90,4 @@ QT_QPA_PLATFORM=offscreen .venv/bin/python tests/smoke_core.py
 xvfb-run -a -s "-screen 0 1280x1024x24" .venv/bin/python -c "from PySide6.QtWidgets import QApplication; from app.ui.main_window import MainWindow; a=QApplication([]); w=MainWindow(); w.show(); print("ok")"
 ```
 
-Результат на VPS: 40 тестов OK (1 Windows-hotkey тест skipped), smoke OK (OCR/Whisper), реальный `main.py` через launcher дошёл до `app.window_shown`.
+Результат на VPS: 41 тест OK (1 Windows-hotkey тест skipped), smoke OK (OCR/Whisper), реальный `main.py` через launcher дошёл до `app.window_shown`.

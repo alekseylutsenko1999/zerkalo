@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.13.1 — 2026-12-27
+
+- Исправлен краш экранного перевода: `ScreenEngine.__init__` не инициализировал `_before_capture`/`_after_capture`, добавленные для Linux-хуков в 1.12; каждый скан падал с `AttributeError` до OCR. Поля инициализированы, добавлен регрессионный тест; всего 41 тест.
+
 ## 1.13.0 — 2026-12-26
 
 - Гибридный режим звонка: локальные интерфейс, `soundcard`-захват, WebRTC VAD, экранный OCR и перевод; Whisper base/tiny — на VPS по SSH stdin/stdout (`app/remote_whisper_core.py`, `app/remote_whisper.py`).

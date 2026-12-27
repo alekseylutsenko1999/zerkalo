@@ -353,6 +353,12 @@ class VadAndPromptTests(unittest.TestCase):
             events += seg.feed(z)
         self.assertTrue(any(e.final for e in events))
 
+    def test_screen_engine_has_capture_hooks_by_default(self) -> None:
+        from app.screen_engine import ScreenEngine
+        e = ScreenEngine(object(), ocr=object())
+        self.assertIsNone(e._before_capture)
+        self.assertIsNone(e._after_capture)
+
     def test_punctuation_hint_ends_turn_earlier(self) -> None:
         class FakeVad:
             on = True

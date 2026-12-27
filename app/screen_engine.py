@@ -56,6 +56,8 @@ class ScreenEngine:
         self._on_result = None
         self._on_status = None
         self._on_error = None
+        self._before_capture = None
+        self._after_capture = None
 
     # --------------------------------------------------------------- controls
     @property
