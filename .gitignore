@@ -10,6 +10,10 @@ data/zerkalo.lock
 data/zerkalo.log*
 data/hybrid-launch.log
 models/
+.env
+.env.*
+*.pem
+*.key
 .ruff_cache/
 .pytest_cache/
 *.lnk
